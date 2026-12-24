@@ -1,23 +1,37 @@
 #!/usr/bin/env python3
 import asyncio
+import csv
+import io
 import json
 import re
 import unicodedata
 from datetime import date
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 import httpx
+from bs4 import BeautifulSoup
 from dateutil import parser as date_parser
-from playwright.async_api import async_playwright
 
-DHARWAD_SHEET = (
+# Playwright is imported lazily so fallback works even if browser install fails
+try:
+    from playwright.async_api import async_playwright
+except Exception:
+    async_playwright = None
+
+DHARWAD_SHEET_JSON = (
     "https://opensheet.elk.sh/"
     "1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM/Sheet1"
+)
+DHARWAD_SHEET_CSV = (
+    "https://docs.google.com/spreadsheets/d/"
+    "1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM/"
+    "gviz/tq?tqx=out:csv&sheet=Sheet1"
 )
 BITMESRA_URL = (
     "https://bitmesra.ac.in/"
     "Other-Department-Pages/content/1/202/698"
 )
+BITMESRA_JINA = "https://r.jina.ai/" + BITMESRA_URL
 OUT = "calls.json"
 
 UA = (
@@ -177,13 +191,20 @@ def is_active(deadline_iso, raw_deadline, status_text, source):
     if ACTIVE_RE.search(status):
         return True
 
+    if source == "bitmesra" and not clean_text(raw_deadline):
+        return False
+
     if source == "iitdh" and clean_text(raw_deadline):
+        return True
+
+    # Keep rows with unparseable custom deadline text unless marked expired
+    if source == "bitmesra" and clean_text(raw_deadline):
         return True
 
     return False
 
 
-def normalize_link(link):
+def normalize_link(link, base=""):
     s = clean_text(link)
     if not s:
         return ""
@@ -191,6 +212,11 @@ def normalize_link(link):
     match = re.search(r"https?://[^\s<>\"']+", s)
     if match:
         s = match.group(0)
+    elif base:
+        try:
+            s = urljoin(base, s)
+        except Exception:
+            return ""
 
     s = s.rstrip(".,);]")
     return s if s.startswith("http") else ""
@@ -200,7 +226,6 @@ def url_key(link):
     link = normalize_link(link)
     if not link:
         return ""
-
     try:
         parsed = urlparse(link)
     except Exception:
@@ -219,7 +244,7 @@ def url_key(link):
     return parsed.netloc.lower() + path + ("?" + query if query else "")
 
 
-def make_record(scheme, agency, deadline_raw, link, status_text, source):
+def make_record(scheme, agency, deadline_raw, link, status_text, source, base=""):
     scheme = clean_text(scheme)
     if not scheme:
         return None
@@ -243,14 +268,19 @@ def make_record(scheme, agency, deadline_raw, link, status_text, source):
         "Scheme": scheme,
         "Agency": short_agency(agency) or "—",
         "Deadline": deadline_value,
-        "Link": normalize_link(link),
+        "Link": normalize_link(link, base),
     }
 
 
-def norm_title(title):
+def normalize_title(title):
     s = unicodedata.normalize("NFKD", clean_text(title))
     s = s.encode("ascii", "ignore").decode()
     s = s.lower()
+    s = re.sub(r"^call for proposals?\s+", "", s)
+    s = re.sub(r"^invitation for\s+", "", s)
+    s = re.sub(r"^call for\s+", "", s)
+    s = re.sub(r"\bresearch proposals?\b", " ", s)
+    s = re.sub(r"\bproposals?\b", " ", s)
     s = re.sub(r"[^a-z0-9]+", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
@@ -286,7 +316,7 @@ def dedupe(records):
     by_key = {}
 
     for rec in records:
-        key = (norm_title(rec["Scheme"]), rec["Agency"].lower())
+        key = (normalize_title(rec["Scheme"]), rec["Agency"].lower())
 
         if key in by_key:
             by_key[key] = better_record(by_key[key], rec)
@@ -313,9 +343,34 @@ def dedupe(records):
 
 def fetch_dharwad():
     headers = {"User-Agent": UA}
-    response = httpx.get(DHARWAD_SHEET, headers=headers, timeout=30)
-    response.raise_for_status()
-    rows = response.json()
+    rows = []
+
+    try:
+        response = httpx.get(
+            DHARWAD_SHEET_JSON,
+            headers=headers,
+            timeout=30,
+            follow_redirects=True,
+        )
+        response.raise_for_status()
+        rows = response.json()
+    except Exception as exc:
+        print(f"iitdh opensheet failed: {exc} — trying CSV fallback")
+
+    if not rows:
+        try:
+            response = httpx.get(
+                DHARWAD_SHEET_CSV,
+                headers=headers,
+                timeout=30,
+                follow_redirects=True,
+            )
+            response.raise_for_status()
+            reader = csv.DictReader(io.StringIO(response.text))
+            rows = list(reader)
+        except Exception as exc:
+            print(f"iitdh CSV fallback failed: {exc}")
+            rows = []
 
     out = []
 
@@ -323,11 +378,13 @@ def fetch_dharwad():
         if not isinstance(row, dict):
             continue
 
+        norm = {(k or "").strip().lower(): (v or "") for k, v in row.items()}
+
         rec = make_record(
-            scheme=row.get("Scheme") or row.get("Title") or "",
-            agency=row.get("Agnecy") or row.get("Agency") or "",
-            deadline_raw=row.get("Deadline") or "",
-            link=row.get("Link") or row.get("URL") or "",
+            scheme=norm.get("scheme") or norm.get("title") or "",
+            agency=norm.get("agnecy") or norm.get("agency") or "",
+            deadline_raw=norm.get("deadline") or "",
+            link=norm.get("link") or norm.get("url") or "",
             status_text="",
             source="iitdh",
         )
@@ -411,7 +468,7 @@ def pick_best_table(tables):
     return best
 
 
-def choose_link(row, link_col):
+def choose_link(row, link_col, base=""):
     links = []
 
     if link_col is not None and link_col < len(row):
@@ -499,7 +556,7 @@ def parse_bitmesra_table(table, header_idx):
             elif ACTIVE_RE.search(joined):
                 status = "Active"
 
-        link = choose_link(row, link_col)
+        link = choose_link(row, link_col, base=BITMESRA_URL)
 
         rec = make_record(
             scheme=scheme,
@@ -508,6 +565,7 @@ def parse_bitmesra_table(table, header_idx):
             link=link,
             status_text=status,
             source="bitmesra",
+            base=BITMESRA_URL,
         )
 
         if rec:
@@ -517,10 +575,16 @@ def parse_bitmesra_table(table, header_idx):
     return out
 
 
-async def fetch_bitmesra():
+async def fetch_bitmesra_playwright():
+    if async_playwright is None:
+        print("playwright not available")
+        return []
+
     try:
         async with async_playwright() as p:
-            browser = await p.chromium.launch(args=["--no-sandbox"])
+            browser = await p.chromium.launch(
+                args=["--no-sandbox", "--disable-dev-shm-usage"]
+            )
             context = await browser.new_context(
                 ignore_https_errors=True,
                 user_agent=UA,
@@ -547,34 +611,113 @@ async def fetch_bitmesra():
             await browser.close()
 
         if not tables:
-            print("bitmesra: no tables found")
+            print("bitmesra playwright: no tables found")
             return []
 
         best = pick_best_table(tables)
 
         if not best:
-            print("bitmesra: no usable table found")
+            print("bitmesra playwright: no usable table found")
             return []
 
         table, header_idx = best
         return parse_bitmesra_table(table, header_idx)
 
     except Exception as exc:
-        print(f"bitmesra scrape failed: {exc}")
+        print(f"bitmesra playwright failed: {exc}")
         return []
 
 
-async def main():
-    dharwad = fetch_dharwad()
-    bitmesra = await fetch_bitmesra()
+def fetch_bitmesra_http():
+    try:
+        response = httpx.get(
+            BITMESRA_URL,
+            headers={"User-Agent": UA},
+            timeout=30,
+            follow_redirects=True,
+            verify=False,
+        )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "lxml")
+        out = []
 
-    merged = dedupe(dharwad + bitmesra)
+        for table in soup.find_all("table"):
+            trs = table.find_all("tr")
+            if len(trs) < 2:
+                continue
 
-    with open(OUT, "w", encoding="utf-8") as file:
-        json.dump(merged, file, indent=2, ensure_ascii=False)
+            rows = []
+            for tr in trs:
+                cells = tr.find_all(["th", "td"])
+                if not cells:
+                    continue
+                row = []
+                for td in cells:
+                    links = [
+                        {"href": a.get("href", ""), "text": a.get_text(" ", strip=True)}
+                        for a in td.find_all("a", href=True)
+                    ]
+                    row.append({
+                        "text": td.get_text(" ", strip=True),
+                        "links": links,
+                    })
+                rows.append(row)
 
-    print(f"Wrote {len(merged)} unique active calls to {OUT}")
+            best = pick_best_table([rows])
+            if best:
+                parsed = parse_bitmesra_table(best[0], best[1])
+                if parsed:
+                    out.extend(parsed)
+
+        if out:
+            print(f"bitmesra http fallback: {len(out)} active rows")
+            return out
+
+    except Exception as exc:
+        print(f"bitmesra http fallback failed: {exc}")
+
+    return []
 
 
-if __name__ == "__main__":
-    asyncio.run(main())
+def fetch_bitmesra_jina():
+    try:
+        response = httpx.get(
+            BITMESRA_JINA,
+            headers={"User-Agent": UA},
+            timeout=45,
+            follow_redirects=True,
+        )
+        response.raise_for_status()
+        lines = response.text.splitlines()
+        tables = []
+        i = 0
+
+        while i < len(lines):
+            if "|" in lines[i] and i + 1 < len(lines) and re.match(r"^\s*\|?\s*:?-{2,}", lines[i + 1]):
+                def split_row(line):
+                    return [
+                        c.strip()
+                        for c in line.strip().strip("|").split("|")
+                    ]
+
+                headers = [re.sub(r"[*`]", "", h).strip() for h in split_row(lines[i])]
+                j = i + 2
+                rows = []
+                while j < len(lines) and "|" in lines[j] and lines[j].strip():
+                    if re.match(r"^\s*\|?\s*:?-{2,}", lines[j]):
+                        j += 1
+                        continue
+                    cells = split_row(lines[j])
+                    row = []
+                    for cell in cells:
+                        links = []
+                        for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", cell):
+                            links.append({"text": m.group(1), "href": m.group(2)})
+                        raw_url = re.search(r"https?://[^\s)]+", cell)
+                        if raw_url and not links:
+                            links.append({"text": raw_url.group(0), "href": raw_url.group(0)})
+                        text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", cell)
+                        text = text.replace("**", "").replace("`", "").strip()
+                        row.append({"text": text, "links": links})
+                    if row:
+       
