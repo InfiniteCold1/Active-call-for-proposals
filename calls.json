@@ -1,44 +1,2414 @@
 [
   {
-    "Scheme": "Call for Proposal under Product Commercialization Program Fund",
-    "Agency": "BIRAC",
-    "Deadline": "2026-12-30",
-    "Link": "https://www.birac.nic.in/"
+    "Scheme": "2+2 Scheme/Phase-2 Extension Grant",
+    "Agency": "IGSTC",
+    "Deadline": "6 months prior to completion of ongoing Phase-1 Project",
+    "Link": "https://www.igstc.org/home/extension_grant"
   },
   {
-    "Scheme": "RAMANUJAN FELLOWSHIP",
+    "Scheme": "CALL FOR INVESTIGATOR-INITIATED RESEARCH PROPOSALS FOR SMALL EXTRAMURAL GRANTS (2025)",
+    "Agency": "ICMR",
+    "Deadline": "April 1, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Documents/1735817589_small_grant_jan2025_02012025.pdf"
+  },
+  {
+    "Scheme": "Australia-India Strategic Research Fund: Collaborative Research Projects Round 16 / Indo-Australia Strategic Research Fund (Round-16)",
+    "Agency": "DST",
+    "Deadline": "April 11, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Indo-Australia%20Round%2016_0.pdf / https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2115"
+  },
+  {
+    "Scheme": "INSA Visiting Scientist Programme FY-2025-26",
+    "Agency": "INSA",
+    "Deadline": "April 15, 2025",
+    "Link": "https://insaindia.res.in/pdf/VSP_2025_Form_Guidelines.pdf"
+  },
+  {
+    "Scheme": "ASPIRE - DULT's Annual Research Program",
+    "Agency": "DULT",
+    "Deadline": "April 15, 2025",
+    "Link": "https://dult.karnataka.gov.in/82/centre-for-research-&-innovation-(ceri)/en#r3"
+  },
+  {
+    "Scheme": "India-Bhutan Foundation invites proposals from Bhutanese Or Indian National/Organizations seeeking financial assistance for projects that enhance exchange and interaction among the peoples of India and Bhutan",
+    "Agency": "IBF",
+    "Deadline": "April 18, 2025",
+    "Link": "https://indiabhutanfoundation.com/gallery.php?album=26 / https://docs.google.com/forms/d/e/1FAIpQLSeadzvmuJsPccTJjtupRBWiA2_vLOFPpBkfHukY4JISfhpK4g/viewform / https://indiabhutanfoundation.com/"
+  },
+  {
+    "Scheme": "Technology Business Incubators (TBIs) on EVolutions Program: Electric Vehicle Solutions led by Startups for Component Manufacturing",
+    "Agency": "DST",
+    "Deadline": "April 20, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2362"
+  },
+  {
+    "Scheme": "India-France call for proposals in Applied Mathematics and Artificial Intelligence by DST and ANR",
+    "Agency": "DST",
+    "Deadline": "April 20, 2026",
+    "Link": "https://dst.gov.in/callforproposals/india-france-call-proposals-applied-mathematics-and-artificial-intelligence-dst-and"
+  },
+  {
+    "Scheme": "Call for Proposal for DBT-Biotech KISAN",
+    "Agency": "DBT",
+    "Deadline": "April 20, 2026",
+    "Link": "https://dbt.gov.in/storage/media/I8pNq26krs2nCpgBhid1oErDDrmt4uDrZTRTiv9p.pdf"
+  },
+  {
+    "Scheme": "Call for Proposals” for Establishing Centres of Excellence for Policy,\nLaw and Technical Research in Cyber Space – reg.",
+    "Agency": "MEITY",
+    "Deadline": "April 22, 2026",
+    "Link": "https://www.meity.gov.in/static/uploads/2026/03/cf9c6a21d8156865aeb28bd4da6b2718.pdf"
+  },
+  {
+    "Scheme": "AICTE has launched a scheme titled AICTE-VAANI to conduct Conference/Seminar/Workshop in emerging fields of technical education in 22 Indian languages.",
+    "Agency": "AICTE",
+    "Deadline": "April 24, 2025",
+    "Link": "https://atalacademy.aicte-india.org/"
+  },
+  {
+    "Scheme": "Transforming the Relationship Utilizing Strategic Technology",
+    "Agency": "IUSSTF",
+    "Deadline": "April 25, 2025",
+    "Link": "https://icet.iusstf.org/login"
+  },
+  {
+    "Scheme": "Electric Vehicle Solutions led by Startups for Component Manufacturing",
+    "Agency": "DST",
+    "Deadline": "April 27, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2362"
+  },
+  {
+    "Scheme": "Japan Society for the Promotion of Science (JSPS) Fellowships for Research in Japan",
+    "Agency": "JSPS",
+    "Deadline": "April 28, 2026",
+    "Link": "https://www.jsps.go.jp/file/storage/j-fellow/j-fellow_14/application_requirements/2026/2026_applicationguideline_e.pdf"
+  },
+  {
+    "Scheme": "Pusa Krishi Grant-in-Aid Incubation Program 2025",
+    "Agency": "Pusa Krishi (ICAR‑IARI)",
+    "Deadline": "April 30, 2025",
+    "Link": "https://pusakrishi.accubate.app/ext/form/3395/1/apply"
+  },
+  {
+    "Scheme": "Strengthening Upscaling and Nurturing Innovations for Livelihood (SUNIL)' Programme,",
+    "Agency": "DST",
+    "Deadline": "April 30, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=1068"
+  },
+  {
+    "Scheme": "Call for Research Proposals under Weather and Climate Science for Service Partnership India (WCSSP-India)",
+    "Agency": "MOES",
+    "Deadline": "April 30, 2025",
+    "Link": "https://www.moes.gov.in/sites/default/files/2025-03/WCSSP-India.pdf"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on ‘Climate Resilient Agriculture’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "April 30, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Call%20for%20Proposals%20Climate%20Resilient%20Agriculture%20%281%29.pdf / https://dbtindia.gov.in/whats-new/call-for-proposals/dbt-birac-joint-call-proposals-%E2%80%98climate-resilient-agriculture%E2%80%99"
+  },
+  {
+    "Scheme": "Request for Expression of Interest for ICMR-NCAHT Collaborating Centre of Excellence (ICMR-CCoE) -2025",
+    "Agency": "ICMR",
+    "Deadline": "April 30, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1739857468_ccoe_call_for_interest_2025_english-1modified.pdf / https://www.icmr.gov.in/post/request-for-expression-of-interest-for-icmr-ncaht-collaborating-centre-of-excellence-icmr-ccoe-2025-last-date-april-30-2025"
+  },
+  {
+    "Scheme": "Enzymes for Fostering High Performance Biomanufacturing under BioE3 Policy (jointly with BIRAC)",
+    "Agency": "DBT",
+    "Deadline": "April 30, 2025",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals/dbt-birac-joint-call-proposals-%E2%80%98enzymes%E2%80%99-fostering-high-performance"
+  },
+  {
+    "Scheme": "Climate Resilient Agriculture for Fostering High Performance Biomanufacturing under BioE3 Policy (Jointly with BIRAC)",
+    "Agency": "DBT",
+    "Deadline": "April 30, 2025",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals/dbt-birac-joint-call-proposals-%E2%80%98climate-resilient-agriculture%E2%80%99"
+  },
+  {
+    "Scheme": "Coal India Limited (CIL) invites need-based research proposals for CIL & AMP",
+    "Agency": "CMPDI",
+    "Deadline": "April 30, 2025",
+    "Link": "https://www.cmpdi.co.in/en/coal-india-limitedcil-invites-need-based-research-proposals-for-cil-ministry-of-coalmoc"
+  },
+  {
+    "Scheme": "Pusa Krishi Grant-in-Aid Incubation Program 2025",
+    "Agency": "PUSA KRISHI",
+    "Deadline": "April 30, 2025",
+    "Link": "https://pusakrishi.in/ / https://pusakrishi.accubate.app/ext/form/3395/1/apply"
+  },
+  {
+    "Scheme": "Mission Programme on Biotech-Krishi Innovation Science Application\r\nNetwork (Biotech-KISAN)",
+    "Agency": "DBT",
+    "Deadline": "April 5,2026",
+    "Link": "https://dbt.gov.in/storage/media/I8pNq26krs2nCpgBhid1oErDDrmt4uDrZTRTiv9p.pdf"
+  },
+  {
+    "Scheme": "Expression of Interest (EoI) for Promotion of Research and Innovation in Pharma MedTech Sector (Industry-Academia Collaboration)",
+    "Agency": "Ministry of Chemicals and Fertilizers-Dept of Pharmaceuticals",
+    "Deadline": "April 7, 2025",
+    "Link": "https://pharma-dept.gov.in/sites/default/files/PRIP%20Scheme_Expression%20of%20Interest_0.pdf"
+  },
+  {
+    "Scheme": "CALL FOR INVESTIGATOR-INITIATED RESEARCH PROPOSALS FOR INTERMEDIATE EXTRAMURAL GRANTS(2025)",
+    "Agency": "ICMR",
+    "Deadline": "April 8, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Documents/1735817516_intermediate_grant_jan2025_02012025.pdf"
+  },
+  {
+    "Scheme": "Joint call with India for Geo-scientific research on Mountain Hazards",
+    "Agency": "CSIR",
+    "Deadline": "April 8, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/joint-call-india-geo-scientific-research-mountain-hazards"
+  },
+  {
+    "Scheme": "The Indo-Swiss Joint Research Programme (ISJRP) 2026",
+    "Agency": "EURAXESS India",
+    "Deadline": "April 8, 2026",
+    "Link": "https://euraxess.ec.europa.eu/worldwide/india/news/switzerland-india-10-joint-projects-indo-swiss-joint-research-programme-isjrp"
+  },
+  {
+    "Scheme": "Joint call with India in the field of Social Sciences",
+    "Agency": "CSIR",
+    "Deadline": "April 8,2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/joint-call-india-field-social-sciences-last-date-08042026"
+  },
+  {
+    "Scheme": "JOINT CALL FOR RESEARCH PROPOSALS 2025",
+    "Agency": "ICSSR",
+    "Deadline": "August 1, 2025",
+    "Link": "https://icssr.org/announcements/icssr-nstc-taiwan-joint-call-research-proposals-2025"
+  },
+  {
+    "Scheme": "Innovation Challenges for Circularity in Renewable Energy Technology-Batteries and Solar Photovoltaics",
+    "Agency": "MNRE",
+    "Deadline": "August 1, 2025",
+    "Link": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2025/07/20250711230970980.pdf"
+  },
+  {
+    "Scheme": "Request for Expression of Interest for ICMR Collaborating Centre of Excellence (ICMR-CCoE)",
+    "Agency": "ICMR",
+    "Deadline": "August 1, 2025",
+    "Link": "https://www.icmr.gov.in/post/request-for-expression-of-interest-for-icmr-collaborating-centre-of-excellence-icmr-ccoe-2025-last-date-to-apply-august-01-2025-17-00-hrs"
+  },
+  {
+    "Scheme": "Rowland Fellowship",
+    "Agency": "CSIR",
+    "Deadline": "August 1, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/rowland-fellowship-last-date-01082026"
+  },
+  {
+    "Scheme": "Call for Proposals Quantum Algorithms",
+    "Agency": "DST",
+    "Deadline": "August 10, 2025",
+    "Link": "https://dst.gov.in/callforproposals"
+  },
+  {
+    "Scheme": "InfraPandit Awards 2025",
+    "Agency": "TIF",
+    "Deadline": "August 14, 2025",
+    "Link": "https://theinfravisionfoundation.org/infrapandit-awards / https://docs.google.com/forms/d/e/1FAIpQLSdjpffzJCT6qmQXNUmoUau7giN4qVTsm5j3ysGZ0r8QxiG05g/viewform"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on ‘Futuristic Marine Research’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "August 14, 2025",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals/dbt-birac-joint-call-proposals-%E2%80%98futuristic-marine-research%E2%80%99-fostering"
+  },
+  {
+    "Scheme": "Invitation of EoI for transfer of technology of \"A CRISPR Cas based TB detection system",
+    "Agency": "ICMR",
+    "Deadline": "August 15, 2024",
+    "Link": "https://main.icmr.nic.in/call%20for%20proposals"
+  },
+  {
+    "Scheme": "Call For Proposals on Prime Minister Research Chair (PMRC) Scheme",
+    "Agency": "ISTI",
+    "Deadline": "August 15, 2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/call-proposals-prime-minister-research-chair-pmrc-scheme"
+  },
+  {
+    "Scheme": "Request for expression of interest for ICMR Collaborating Centre of Excellence (ICMR-CCoE) - 2024",
+    "Agency": "ICMR",
+    "Deadline": "August 16, 2024",
+    "Link": "https://main.icmr.nic.in/call%20for%20proposals"
+  },
+  {
+    "Scheme": "Call for Proposal (2025-26) In Quantum Biotechnology for Team Building, Netwroks & Clusters Development",
+    "Agency": "DBT",
+    "Deadline": "August 20, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/QB_CFPf20251.pdf"
+  },
+  {
+    "Scheme": "Second call for proposal under - R&D Scheme of National Green Hydrogen Mission",
+    "Agency": "MNRE",
+    "Deadline": "August 21, 2025",
+    "Link": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2025/07/20250714261089616.pdf"
+  },
+  {
+    "Scheme": "Dr. K Anji Reddy CANDO*- ETR** Grants 2025 (Round 2)",
+    "Agency": "ignite",
+    "Deadline": "August 22, 2025",
+    "Link": "https://ignitelsf.in/static/pdfs/Dr%20Reddy%20CANDO-ETR%20Grants%20(Round%202).pdf"
+  },
+  {
+    "Scheme": "Invitation for Expression of Interest (EoI) for Transfer of Technology of Plant Extract Based Composition Useful for Leishmania Promastigote",
+    "Agency": "ICMR",
+    "Deadline": "August 23, 2025",
+    "Link": "https://www.icmr.gov.in/post/invitation-for-expression-of-interest-eoi-for-transfer-of-technology-of-plant-extract-based-composition-useful-for-leishmania-promastigote-last-date-august-23-2025-eoi-no-icmr-eoi-pm-06-leishmania-culture-composition-2025"
+  },
+  {
+    "Scheme": "Call for Proposals Undergraduate Teaching Laboratories in Quantum Technologies",
+    "Agency": "DST",
+    "Deadline": "August 24, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposals-undergraduate-teaching-laboratories-quantum-technologies"
+  },
+  {
+    "Scheme": "Call for Applications under DBT-BITP Program for FY 2025-26",
+    "Agency": "DBT",
+    "Deadline": "August 24, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Call%20for%20application_BITP_%202025-26_0.pdf"
+  },
+  {
+    "Scheme": "Senior Fellowship",
+    "Agency": "Indian Counsil of Social Science Research (ICSSR)",
+    "Deadline": "August 28, 2024",
+    "Link": "https://icssr.org/senior-fellowships"
+  },
+  {
+    "Scheme": "National Institute of Solar Energy (MNRE)-Support to Startup Incubation in Renewable Energy",
+    "Agency": "MNRE",
+    "Deadline": "August 28, 2025",
+    "Link": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2025/06/20250627306336557.pdf"
+  },
+  {
+    "Scheme": "India-Finland Joint Innovation Call 2026 DST (Department of Science and Technology) and Business Finland",
+    "Agency": "DST",
+    "Deadline": "August 28, 2026",
+    "Link": "https://tdb.gov.in/launch-india-finland-joint-innovation-call-2026"
+  },
+  {
+    "Scheme": "India-Taiwan Joint Call for Research Proposals in Social Sciences 2026",
+    "Agency": "ICSSR",
+    "Deadline": "August 3, 2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/india-taiwan-joint-call-research-proposals-social-sciences-2026"
+  },
+  {
+    "Scheme": "EoI for Evidence-Based Guidelines on the Empirical Use of antibiotics (Sepsis, Dental infections, and Vaginal discharge)",
+    "Agency": "ICMR",
+    "Deadline": "August 31, 2024",
+    "Link": "https://main.icmr.nic.in/call%20for%20proposals"
+  },
+  {
+    "Scheme": "EoI for Evidence-Based Guidelines on the Empirical Use of antibiotics (Upper Respiratory Infections, Acute Undifferentiated Fever, and Community Acquired Pneumonia)",
+    "Agency": "ICMR",
+    "Deadline": "August 31, 2024",
+    "Link": "https://main.icmr.nic.in/call%20for%20proposals"
+  },
+  {
+    "Scheme": "EoI for Evidence-Based Guidelines on the Empirical Use of antibiotics (Meningitis, Intra-abdominal Infections, and Skin & Soft Tissue Infections)",
+    "Agency": "ICMR",
+    "Deadline": "August 31, 2024",
+    "Link": "https://main.icmr.nic.in/call%20for%20proposals"
+  },
+  {
+    "Scheme": "Call for Proposals under WISE-SCOPE Fellowship",
+    "Agency": "DST",
+    "Deadline": "August 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/call-proposals-under-wise-scope-fellowship"
+  },
+  {
+    "Scheme": "Indo-German Joint Call for Proposals 2024 (DST-DAAD)",
+    "Agency": "DST",
+    "Deadline": "August 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/indo-german-joint-call-proposals-2024-dst-daad"
+  },
+  {
+    "Scheme": "WISE SCOPE Fellowship",
+    "Agency": "DST",
+    "Deadline": "August 31, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposals-under-wise-scope-fellowship"
+  },
+  {
+    "Scheme": "Invitation For Letter of Interest (LoIs) on ‘SETTING UP OF IMAGE INFORMATIC CENTERS’",
+    "Agency": "DBT",
+    "Deadline": "August 31, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Call%20for%20proposal%20on%20Image%20informatics_0.pdf"
+  },
+  {
+    "Scheme": "Industry-Academia R&D Programme",
+    "Agency": "IFCPAR/CEFIPRA",
+    "Deadline": "August 31, 2025",
+    "Link": "https://www.cefipra.org/PgmIA.aspx?p=IR  / https://www.cefipra.org/Docs/IARDP_Guidelines_deadline_31082025.pdf"
+  },
+  {
+    "Scheme": "Collaborative Scientific Research Programme (CSRP)",
+    "Agency": "CEFIPRA",
+    "Deadline": "August 31, 2025",
+    "Link": "https://www.cefipra.org/PgmAA.aspx?p=CS"
+  },
+  {
+    "Scheme": "Call for Proposal for 'Advanced Manufacturing Technologies (AMT) Program' under the Technology Translation & Innovation Division, DST, Government of India, Last date extended till 31st August, 2025",
+    "Agency": "DST",
+    "Deadline": "August 31, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-advanced-manufacturing-technologies-amt-program-under-technology"
+  },
+  {
+    "Scheme": "Call for Proposal for 'Waste Management Technologies (WMT) Program' under the Technology Translation & Innovation Division, DST, Government of India",
+    "Agency": "DST",
+    "Deadline": "August 31, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-waste-management-technologies-wmt-program-under-technology"
+  },
+  {
+    "Scheme": "Call for Project Proposals Under the Scheme Major and Minor Research Projects (2026-27)",
+    "Agency": "ICSSR",
+    "Deadline": "August 31, 2026",
+    "Link": "https://icssr.org/announcements/call-project-proposals-under-scheme-major-and-minor-research-projects-2026-27"
+  },
+  {
+    "Scheme": "Call for Proposals on \"Building U.S.-India Partnerships to Drive Innovation in Critical Minerals and Quantum Technology",
+    "Agency": "DST",
+    "Deadline": "August 31, 2026",
+    "Link": "https://dst.gov.in/callforproposals/call-proposals-building-us-india-partnerships-drive-innovation-critical-minerals"
+  },
+  {
+    "Scheme": "Building U.S.-India Partnerships to Drive Innovation in\r\nCritical Minerals and Quantum Technology",
+    "Agency": "IUSSTF",
+    "Deadline": "August 31,2026",
+    "Link": "https://endowment.iusstf.org/login"
+  },
+  {
+    "Scheme": "Call for Coordinated Research Projects (CRPs)-2026",
+    "Agency": "BRNS",
+    "Deadline": "August 31,2026",
+    "Link": "https://brns.res.in/content_details.php?content_id=69"
+  },
+  {
+    "Scheme": "Call for proposal for Geospatial Technology and Solutions",
+    "Agency": "DST",
+    "Deadline": "August 5, 2024",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-geospatial-technology-and-solutions-last-date-extended-till-05th"
+  },
+  {
+    "Scheme": "Call for Applications for ICSSR's Senior Fellowship 2026",
+    "Agency": "ICSSR",
+    "Deadline": "August 7, 2026",
+    "Link": "https://icssr.org/announcements/call-applications-icssrs-senior-fellowship-2026"
+  },
+  {
+    "Scheme": "Call for Applications for ICSSR’s Postdoctoral Fellowship 2026",
+    "Agency": "ICSSR",
+    "Deadline": "August 7, 2026",
+    "Link": "https://icssr.org/announcements/call-applications-icssrs-postdoctoral-fellowship-2026"
+  },
+  {
+    "Scheme": "Biotechnology Career Advancement and Reorientation Programme for Women Researchers (BioCARe)",
+    "Agency": "DBT",
+    "Deadline": "Dec 1, 2024",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals"
+  },
+  {
+    "Scheme": "MAHA Renewable Energy",
     "Agency": "ANRF",
-    "Deadline": "2026-12-30",
-    "Link": "https://anrf.gov.in/"
+    "Deadline": "Dec 18,2026",
+    "Link": "https://anrfonline.in/ANRF/mahare_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "Call for Proposal under Product Commercialization Program Fund",
+    "Agency": "BIRAC",
+    "Deadline": "Dec 31,2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/birac-call-proposal-under-product-commercialization-program-fund"
   },
   {
     "Scheme": "Call for Proposals - DFTM invites research proposals on Research Problems for DIA-CoEs",
     "Agency": "DRDO",
-    "Deadline": "2026-12-30",
-    "Link": "https://www.drdo.gov.in/"
+    "Deadline": "Dec 31,2026",
+    "Link": "https://drdo.gov.in/drdo/en/announcement/call-proposals-dftm-invites-research-proposals-research-problems-dia-coes"
   },
   {
     "Scheme": "CSRI-Post Doctoral Fellowship (CSRI-PDF)",
     "Agency": "DST",
-    "Deadline": "2026-12-30",
-    "Link": "https://dst.gov.in/"
+    "Deadline": "Dec 31,2026",
+    "Link": "https://www.dst.gov.in/offerings/initiative/details/csri-post-doctoral-fellowship-csri-pdf-UjNxIDNtQWa"
+  },
+  {
+    "Scheme": "Call for Project Proposal 2025-26 under RAC-S ISRO NIT Patna",
+    "Agency": "NITP",
+    "Deadline": "December 1, 2025",
+    "Link": "https://bitmesra.ac.in/UploadedDocuments/adminrie/files/Call%20for%20Project%20Proposal%20RAC-S%20NITP-2025-26.pdf"
+  },
+  {
+    "Scheme": "Special Call for Organising Seminars/Conferences/Conclaves On GST Reforms and their Socio-Economic Impact",
+    "Agency": "ICSSR",
+    "Deadline": "December 1, 2025",
+    "Link": "https://icssr.org/announcements/special-call-organising-seminars-conferences-conclaves-gst-reforms-and-their-socio"
+  },
+  {
+    "Scheme": "Inclusivity Reasearch Grant (IRG)",
+    "Agency": "ANRF",
+    "Deadline": "December 10, 2024",
+    "Link": "https://www.anrfonline.in/ANRF/inrg_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "RAMAN–CHARPAK FELLOWSHIP 2025 Call for Applications for Indian & French PhD Students and French Masters’ Students",
+    "Agency": "CEFIPRA",
+    "Deadline": "December 10, 2025",
+    "Link": "https://www.cefipra.org/Docs/RCF-GLine-2025.pdf"
+  },
+  {
+    "Scheme": "Project proposals for TDF project \"Development of RF Components for EW Systems\"",
+    "Agency": "DRDO / TDF",
+    "Deadline": "December 11, 2024",
+    "Link": "https://drdo.gov.in/drdo/project-open-inviting-detailed-project-report-proposals-indian-industries-msmesstartup"
+  },
+  {
+    "Scheme": "Call for project proposals in Cyber Security",
+    "Agency": "MEITY",
+    "Deadline": "December 12, 2024",
+    "Link": "https://www.meity.gov.in/writereaddata/files/Call%20for%20proposal.pdf"
+  },
+  {
+    "Scheme": "Call for proposals for \"First in the World Challenge, ICMR 2024\"",
+    "Agency": "ICMR",
+    "Deadline": "December 12, 2024",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1730280557_fiw_30102024v2.pdf"
+  },
+  {
+    "Scheme": "Expression of Interest on Cardiovascular Health and Diseases",
+    "Agency": "DBT",
+    "Deadline": "December 15, 2024",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Advertisement%20for%20inviting%20Expression%20of%20Interest%20on%20Cardiovascular%20Health%20%20Diseases_0.pdf"
+  },
+  {
+    "Scheme": "Call for Project Proposals Under the Scheme Major and Minor Research Projects (2025-26)",
+    "Agency": "ICSSR",
+    "Deadline": "December 15, 2025",
+    "Link": "https://icssr.org/announcements/call-project-proposals-under-scheme-major-and-minor-research-projects-2025-26"
+  },
+  {
+    "Scheme": "Centres of Excellence for Research and Development on Green Hydrogen",
+    "Agency": "MNRE",
+    "Deadline": "December 19, 2024",
+    "Link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2071374 / https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2024/11/202411051366460391.pdf"
+  },
+  {
+    "Scheme": "Prime Minister Early Career Research Grant(PM-ECRG)",
+    "Agency": "ANRF",
+    "Deadline": "December 2, 2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/programme-schemes/research-and-development/prime-minister-early-career-research-grant"
+  },
+  {
+    "Scheme": "ICSSR invites proposals from Indian academicians, researchers and scholars for organising National and International Seminars to commemorate Birsa Munda's 150th birth anniversary and his contributions to the welfare of the tribal communities of Bharat.",
+    "Agency": "ICSSR",
+    "Deadline": "December 20, 2024",
+    "Link": "https://icssr.org/National-and-International-Seminars-to-commemorate-Birsa-Munda-150th-birth-anniversary"
+  },
+  {
+    "Scheme": "Applications are invited from women scientists for leadership training program",
+    "Agency": "DST",
+    "Deadline": "December 20, 2024",
+    "Link": "https://dst.gov.in/callforproposals/applications-are-invited-women-scientists-leadership-training-program"
+  },
+  {
+    "Scheme": "Carl-Zeiss-Humboldt Research Award",
+    "Agency": "CSIR",
+    "Deadline": "December 24, 2025",
+    "Link": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/carl-zeiss-humboldt-research-award / https://www.csir.res.in/en/News/Call-for-proposals/Announcements/carl-zeiss-humboldt-research-award-last-date-24122025"
+  },
+  {
+    "Scheme": "International Travel Scheme (ITS)",
+    "Agency": "ANRF",
+    "Deadline": "December 29, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/its"
+  },
+  {
+    "Scheme": "Partnership for Accelerated Innovation and Research (PAIR) Program",
+    "Agency": "ANRF",
+    "Deadline": "December 31, 2024",
+    "Link": "https://lnkd.in/gEmN6U_Y"
+  },
+  {
+    "Scheme": "IndiCS: An ACM India Initiative",
+    "Agency": "ACM",
+    "Deadline": "December 31, 2025",
+    "Link": "https://india.acm.org/research/indics"
+  },
+  {
+    "Scheme": "IUSSTF-Viterbi Program",
+    "Agency": "IUSSTF",
+    "Deadline": "December 31, 2025",
+    "Link": "https://iusstf.org/iusstf-viterbi-program"
+  },
+  {
+    "Scheme": "Boost to University Interdisciplinary Life Science Departments for Education and Research Programme (BUILDER) (Level-I/PG Colleges)",
+    "Agency": "DBT",
+    "Deadline": "December 4, 2024",
+    "Link": "https://dbtindia.gov.in/latest-announcement/advertisement-request-application-rfa-dbt-builder-programme-level-i and https://dbtindia.gov.in/sites/default/files/DBT-BUILDER%20Level%20I%20Guidelines%202024_0.pdf"
+  },
+  {
+    "Scheme": "MeitY-MHI Joint call for proposal for Development of Electric Vehicle Sub-system",
+    "Agency": "MEITY",
+    "Deadline": "December 5, 2024",
+    "Link": "https://www.meity.gov.in/content/announcement-meity-mhi-joint-call-proposal-development-electric-vehicle-sub-system"
+  },
+  {
+    "Scheme": "2D Material Research Fab and Innovation Hub",
+    "Agency": "ANRF",
+    "Deadline": "December 6, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/HomePage"
+  },
+  {
+    "Scheme": "CPS - SSS (Seed Support System)",
+    "Agency": "IBITF",
+    "Deadline": "Decmber 8, 2024",
+    "Link": "https://www.ibitf.co.in/static/media/CFP-SSS.9b114e893099741fc9a7.pdf"
+  },
+  {
+    "Scheme": "CPS - DIAL (Dedicated Innovation Accelerator)",
+    "Agency": "IBITF",
+    "Deadline": "Decmber 8, 2024",
+    "Link": "https://www.ibitf.co.in/static/media/CFP_DIAL.faefc21af1f783f19f53.pdf"
+  },
+  {
+    "Scheme": "Technology Business Incubator Scheme.",
+    "Agency": "IBITF",
+    "Deadline": "Decmber 8, 2024",
+    "Link": "https://www.ibitf.co.in/static/media/Call_for_Proposals_for_TBI_Scheme.2107.e32ce619333c620859f6.pdf"
+  },
+  {
+    "Scheme": "Technology Development in FinTech",
+    "Agency": "IBITF",
+    "Deadline": "Decmber 8, 2024",
+    "Link": "https://www.ibitf.co.in/static/media/Call_for_Proposal_for_Technology_Development.0707.37bbd6491c589121ec63.pdf"
+  },
+  {
+    "Scheme": "Technology Incubation Hub (TIH) Under the National Mission on Interdisciplinary Cyber-Physical Systems (NMICPS) for IIT Bhilai Innovation and Technology Foundation (IBITF) in FinTech Domain for FY 2024-25",
+    "Agency": "IBITF",
+    "Deadline": "Decmber 8, 2024",
+    "Link": "https://www.ibitf.co.in/static/media/CallforProposalPRAYAS-Start-UpsandEIRscheme.579a04d055cced944004.pdf"
+  },
+  {
+    "Scheme": "Centre of Excellence for STI INDICATORS and Analytics (COE-STIIA)",
+    "Agency": "ANRF",
+    "Deadline": "Deecmber 9, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/coe_stiia"
+  },
+  {
+    "Scheme": "Participation of Highcr Education Institutions (II Els) in the Erasmus+ Programme",
+    "Agency": "UGC",
+    "Deadline": "Early/Mid-February 2026",
+    "Link": "https://www.ugc.gov.in/pdfnews/8432142_UGC-Notice-reg.-Erasmus-Programmes.pdf"
+  },
+  {
+    "Scheme": "Indo-Swiss Research Framework",
+    "Agency": "DST",
+    "Deadline": "Feb 26,2027",
+    "Link": "https://drive.google.com/file/d/11PHS-UX1W9KbZxO5QIdtyhakZ-aK-iwL/view"
+  },
+  {
+    "Scheme": "European Union Institutions Calls for proposals Erasmus+ Program",
+    "Agency": "CEFIPRA",
+    "Deadline": "Feb-Mar, 2026",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/"
+  },
+  {
+    "Scheme": "International Climate Protection Fellowship-Alexander vonHumboldt Fellowship, Germany,",
+    "Agency": "ICPF",
+    "Deadline": "February 10,2026",
+    "Link": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/international-climate-protection-fellowship"
+  },
+  {
+    "Scheme": "India-UK Collaborative R&D for Industrial Sustainability 2024",
+    "Agency": "DST",
+    "Deadline": "February 12, 2025",
+    "Link": "https://dst.gov.in/callforproposals/india-uk-collaborative-rd-industrial-sustainability-2024"
+  },
+  {
+    "Scheme": "FELLOWSHIP PROGRAM FOR ACHIEVEMENTS IN BIOMEDICAL RESEARCH (FAB)",
+    "Agency": "ICMR",
+    "Deadline": "February 13, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1736506975_fab-22extension.pdf"
+  },
+  {
+    "Scheme": "RESPOND BASKET 2024",
+    "Agency": "ISRO",
+    "Deadline": "February 14, 2025",
+    "Link": "https://igrasp.isro.gov.in/igrasp/"
+  },
+  {
+    "Scheme": "Special call for Inclusive Technology Business Incubators (NIDHI - iTBI) for Schedule Caste (SC)/ Schedule Tribe (ST), Women Entrepreneur, and Special Technology domain (Assistive Technology, Preventive Health Care etc.)",
+    "Agency": "DST",
+    "Deadline": "February 14, 2025",
+    "Link": "https://dst.gov.in/callforproposals/special-call-inclusive-technology-business-incubators-nidhi-itbi-schedule-caste-sc"
+  },
+  {
+    "Scheme": "Critical Raw Materials Research Program (CRM-Research Program)",
+    "Agency": "ANRF",
+    "Deadline": "February 14,2026",
+    "Link": "https://anrfonline.in/ANRF/crm_anrf"
+  },
+  {
+    "Scheme": "Grand Challenge to develop an all-optical computation chip",
+    "Agency": "​Centre for Promotion of Additive Manufacturing: Optical Computation Chips",
+    "Deadline": "February 15, 2025",
+    "Link": "https://www.cpam-occ.org/events"
+  },
+  {
+    "Scheme": "Expression of Interest (EoI) for Establishment of Resource centre for Health Technology Assessment India",
+    "Agency": "ICMR",
+    "Deadline": "February 15, 2025",
+    "Link": "https://www.icmr.gov.in/post/expression-of-interest-eoi-for-establishment-of-resource-centre-for-health-technology-assessment-india-last-date-february-15-2025"
+  },
+  {
+    "Scheme": "Call for Proposals on ‘Artificial Intelligence (AI) for Algorithm or Product or Software Development’",
+    "Agency": "DBT",
+    "Deadline": "February 15, 2026",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Final-Revised%20Call%20for%20proposals%20on%20Artificial%20Intelligence%20%28AI%29%20for%20Algorithm%20or%20Product%20or%20Software%20Development.pdf"
+  },
+  {
+    "Scheme": "Research Catalyst Grants 2026-2027",
+    "Agency": "UoT",
+    "Deadline": "February 16, 2026",
+    "Link": "https://schoolofcities.utoronto.ca/school-of-cities-india/utif-research-catalyst-grants-2026-27/"
+  },
+  {
+    "Scheme": "CALL FOR RESEARCH PROPOSALS UNDER START-UP GRANT FOR INDUCTION INTO BIOMEDICAL & HEALTH RESEARCH",
+    "Agency": "ICMR",
+    "Deadline": "February 17, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1738212963_extensionofcallforproposal.pdf"
+  },
+  {
+    "Scheme": "CALL FOR APPLICATIONS FOR ICMR EMERITUS SCIENTIST PROGRAM",
+    "Agency": "ICMR",
+    "Deadline": "February 17, 2025",
+    "Link": "https://www.icmr.gov.in/icmr-emeritus-scientist"
+  },
+  {
+    "Scheme": "Call for proposals for International Climate Initiative",
+    "Agency": "CSIR",
+    "Deadline": "February 17, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposals-international-climate-initiative-last-date"
+  },
+  {
+    "Scheme": "Development And Circulation of Quarterly E-Newsletter for RAC Service\r\nTechnicians (12 Issues) on the Importance of Good Servicing Practices Including\r\nHandling of Different Types of Refrigerants, Related Safety Issues and Updates on\r\nRefrigerant Transition Under the Montreal Protocol",
+    "Agency": "RPF",
+    "Deadline": "February 19, 2026",
+    "Link": "https://ozonecell.nic.in/wp-content/uploads/2026/01/1_RFP_for_Enewsletter_for_RAC_Service_Technicians.pdf"
+  },
+  {
+    "Scheme": "Study on Not-in-Kind (NIK)/ Indigenous Cooling Technologies in Refrigeration and\r\nAir-condition (RAC) Sector",
+    "Agency": "RPF",
+    "Deadline": "February 19, 2026",
+    "Link": "https://ozonecell.nic.in/wp-content/uploads/2026/01/2_RFP_Study_on_NIK_technologies_in_RAC_sector.pdf"
+  },
+  {
+    "Scheme": "Study on use of Low GWP Mobile Air-Conditioning (MAC) Systems in Electric\r\nVehicles (EVs), Including Cars, Trucks and Transport Refrigerated Vehicles (TRUs)",
+    "Agency": "RPF",
+    "Deadline": "February 19, 2026",
+    "Link": "https://ozonecell.nic.in/wp-content/uploads/2026/01/3_RFP_fpr_study_on_uses_of_Low_GWP_MAC_systems_in_EV.pdf"
+  },
+  {
+    "Scheme": "Study on Refrigeration Use and Cooling Operations in India’s Convenience Stores",
+    "Agency": "RPF",
+    "Deadline": "February 19, 2026",
+    "Link": "https://ozonecell.nic.in/wp-content/uploads/2026/01/4_RFP_Study_on_Refrigeration_Use_and_Cooling_Operations_in_India_s_Convenience_Stores.pdf"
+  },
+  {
+    "Scheme": "Study on Promoting Sustainable Cooling Technologies in Data Centers.",
+    "Agency": "RPF",
+    "Deadline": "February 19, 2026",
+    "Link": "https://ozonecell.nic.in/wp-content/uploads/2026/01/5_RFP_Study_on_Promoting_Sustainable_Cooling_Technologies_in_Data_Centers.pdf"
+  },
+  {
+    "Scheme": "2nd round of call Announcement of Leadership training for Women Scientists under WiSLP",
+    "Agency": "DST",
+    "Deadline": "February 2, 2025",
+    "Link": "https://dst.gov.in/callforproposals/2nd-round-call-announcement-leadership-training-women-scientists-under-wislp"
+  },
+  {
+    "Scheme": "Call for proposals on Seminars/Workshops",
+    "Agency": "DBT",
+    "Deadline": "February 20, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Seminars%20Call.pdf"
+  },
+  {
+    "Scheme": "Seminars/Workshops",
+    "Agency": "CEFIPRA",
+    "Deadline": "February 20, 2025",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/app_srv/cefipra/gl/jsp/seminar_icon_details.jsp"
+  },
+  {
+    "Scheme": "Industry Academia Research & development programme",
+    "Agency": "DBT/CEFIPRA",
+    "Deadline": "February 20, 2025",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/app_srv/cefipra/gl/jsp/industrial_icon_details.jsp / https://www.cefipra.org/Docs/IARDP_Guidelines_deadline_20022025.pdf"
+  },
+  {
+    "Scheme": "Collaborative Scientific Research Programme",
+    "Agency": "DBT/CEFIPRA",
+    "Deadline": "February 20, 2025",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/app_srv/cefipra/gl/jsp/crp_icon_details.jsp"
+  },
+  {
+    "Scheme": "ANRF TRANSLATIONAL RESEARCH AND INNOVATION (ATRI) INITIATIVE",
+    "Agency": "ANRF",
+    "Deadline": "February 24, 2026",
+    "Link": "https://www.anrfonline.in/ANRF/atri_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "Translational Research using Genome India Data",
+    "Agency": "DBT",
+    "Deadline": "February 28, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/GenomeIndia%20Data%20Call%20for%20proposal%20with%20LoI.pdf"
+  },
+  {
+    "Scheme": "Indian Knowledge System Division Invites Application for Research Funding Projects 2025-26",
+    "Agency": "MOE",
+    "Deadline": "February 28, 2025",
+    "Link": "https://x.com/IKS_Media/status/1886400933963170088/photo/1"
+  },
+  {
+    "Scheme": "IKS Division invites application to Post Doctoral Fellowship Program 2025-26",
+    "Agency": "MOE",
+    "Deadline": "February 28, 2025",
+    "Link": "https://x.com/IKS_Media/status/1886401054624919960"
+  },
+  {
+    "Scheme": "Indian knowledge system division invites application for IKS Research centers 2025-26",
+    "Agency": "MoE",
+    "Deadline": "February 28, 2025",
+    "Link": "https://x.com/IKS_Media/status/1886400733890695678"
+  },
+  {
+    "Scheme": "Indian Knowledge System Division Invites Application for IKS Textbook & Course Material Writing Scheme 2025-26",
+    "Agency": "MOE",
+    "Deadline": "February 28, 2025",
+    "Link": "https://x.com/IKS_Media/status/1886400815440544084"
+  },
+  {
+    "Scheme": "Calls for proposal for Collaborative Scientific Research Programme (CSRP)",
+    "Agency": "CEFIPRA",
+    "Deadline": "February 28, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-collaborative-scientific-research-programme"
+  },
+  {
+    "Scheme": "Calls for proposal for Industry-Academia Research & Development Programme (IARDP)",
+    "Agency": "CEFIPRA",
+    "Deadline": "February 28, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-industry-academia-research-development"
+  },
+  {
+    "Scheme": "Development of smart\nconcepts of integrated energy\ndriven bio-refineries for coproduction of advanced\nbiofuels, bio-chemicals and\nbiomaterials",
+    "Agency": "DBT",
+    "Deadline": "February 4, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Revised%20DBT-EU%20joint%20call%20WEBNOTICEWP%202023-24.pdf"
+  },
+  {
+    "Scheme": "DBT-EU joint call on “HORIZON-CL5-2024-D3-02-03: Development of smart concepts of integrated energy driven bio-refineries for co-production of advanced biofuels, bio-chemicals and biomaterials”",
+    "Agency": "DBT",
+    "Deadline": "February 4, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Revised%20DBT-EU%20joint%20call%20WEBNOTICEWP%202023-24.pdf"
+  },
+  {
+    "Scheme": "Jacobs Foundation Research Fellowship Program",
+    "Agency": "—",
+    "Deadline": "February 4, 2025",
+    "Link": "https://opportunitiesforyouth.org/2024/11/26/2025-call-for-applications-jacobs-foundation-research-fellowship-program-a-global-initiative-for-child-and-youth-development-researchfully-funded-and-open-to-all/"
+  },
+  {
+    "Scheme": "Designing Materials to Revolutionize and Engineer our Future (DMREF)",
+    "Agency": "DST - NSF",
+    "Deadline": "February 4, 2025",
+    "Link": "https://dst.gov.in/sites/default/files/DMREF%20pre%20call%20launch%20announcement_0.pdf"
+  },
+  {
+    "Scheme": "DMREF: DST - U.S. NSF Pre Call Launch",
+    "Agency": "DST",
+    "Deadline": "February 4, 2025",
+    "Link": "https://dst.gov.in/sites/default/files/DMREF%20pre%20call%20launch%20announcement_0.pdf"
+  },
+  {
+    "Scheme": "ICTS Program Proposals",
+    "Agency": "ICTS",
+    "Deadline": "February 6,2026",
+    "Link": "https://register1.icts.res.in/organize-program/pc-1"
+  },
+  {
+    "Scheme": "EARLY TRANSLATIONAL ACCELERATOR",
+    "Agency": "BIRAC",
+    "Deadline": "February 7, 2025",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/birac-announces-call-under-proposal-early-translational-accelerator"
+  },
+  {
+    "Scheme": "Calls for proposal for CEFIPRA High Impact Scientific Research Network proposals",
+    "Agency": "CEFIPRA",
+    "Deadline": "Februray 28,2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-cefipra-high-impact-scientific-research"
+  },
+  {
+    "Scheme": "Calls for proposal for Indo-French Emerging Project Partnerships Programme",
+    "Agency": "CEFIPRA",
+    "Deadline": "Februray 28,2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-indo-french-emerging-project-partnerships"
+  },
+  {
+    "Scheme": "CEFIPRA Seminars - Academia-Academia Collaboration (CSRP)",
+    "Agency": "CEFIPRA",
+    "Deadline": "Februray 28,2026",
+    "Link": "https://www.cefipra.org/PgmSM.aspx?p=CS"
   },
   {
     "Scheme": "Postdoctoral Fellowships",
     "Agency": "EMBO",
-    "Deadline": "2027-01-21",
-    "Link": "https://www.embo.org/"
+    "Deadline": "Jan 22,2027",
+    "Link": "https://www.embo.org/funding/fellowships-grants-and-career-support/postdoctoral-fellowships/eligibility/"
   },
   {
-    "Scheme": "Indo-Swiss Research Framework",
-    "Agency": "DST-SNSF",
-    "Deadline": "2027-02-25",
-    "Link": "https://www.snf.ch/"
+    "Scheme": "Applications invited from women scientists for selection under 'WISE Internship in IPR (WISE-IPR)'",
+    "Agency": "DST",
+    "Deadline": "January 1, 2025",
+    "Link": "https://dst.gov.in/callforproposals/applications-invited-women-scientists-selection-under-wise-internship-ipr-wise-ipr"
+  },
+  {
+    "Scheme": "Call for Application 2024-25: DHR-Fellowship Program for Achievements in Biomedical Research (FAB)",
+    "Agency": "ICMR",
+    "Deadline": "January 10, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/WhatsNew/1734273786_callforapplicationsfab2024-10122024.pdf"
+  },
+  {
+    "Scheme": "RECEIC Awards on Resource Efficiency and Circular Economy",
+    "Agency": "HUL",
+    "Deadline": "January 15, 2025",
+    "Link": "https://receic.com/receic-awards/#:~:text=20%20December%202024&text=The%20RECEIC%20Awards%20on%20Resource,efficiency%2C%20and%20circularity%20across%20industries."
+  },
+  {
+    "Scheme": "Call for Applications under WISE Internship in IPR",
+    "Agency": "TIFAC",
+    "Deadline": "January 15, 2025",
+    "Link": "https://wisekiranipr.org.in/wsci/online/aboutwosc.jsp"
+  },
+  {
+    "Scheme": "Stipendium Hungaricum Scholarship Programme",
+    "Agency": "CSIR",
+    "Deadline": "January 15, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/stipendium-hungaricum-scholarship-programme-last-date"
+  },
+  {
+    "Scheme": "Scholarship for Indian students to study in Russia",
+    "Agency": "CSIR",
+    "Deadline": "January 15, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/scholarship-indian-students-study-russia-last-date-15012026"
+  },
+  {
+    "Scheme": "Indigenization of Pressure Gauge for Fixed Wing Aircraft",
+    "Agency": "DRDO",
+    "Deadline": "January 17, 2025",
+    "Link": "https://www.drdo.gov.in/drdo/indigenization-pressure-gauge-fixed-wing-aircraft"
+  },
+  {
+    "Scheme": "Call for Proposals under the Himalayan Bio-resource Mission Programme of the North Eastern Region",
+    "Agency": "DBT",
+    "Deadline": "January 19, 2026",
+    "Link": "https://dbtindia.gov.in/sites/default/files/SSD%20FINAL%20Advertisement%20for%20Call%20for%20Proposals-HBM%20to%20be%20announced%20on%205.12.2025.pdf"
+  },
+  {
+    "Scheme": "Indigenization of Pressure Gauge for Fixed Wing Aircraft",
+    "Agency": "DRDO / TDF",
+    "Deadline": "January 2, 2025",
+    "Link": "https://www.drdo.gov.in/drdo/indigenization-pressure-gauge-fixed-wing-aircraft"
+  },
+  {
+    "Scheme": "Call for proposals for Harnessing the Potential of Northeastern Mushrooms",
+    "Agency": "DBT",
+    "Deadline": "January 24, 2026",
+    "Link": "https://dbtindia.gov.in/sites/default/files/SSD%20FINAL%20Advertisement%20for%20Call%20for%20Proposals-NER%20Mushroom%20to%20be%20announced%20on%2010.12.2025.pdf"
+  },
+  {
+    "Scheme": "Google Scholar Program",
+    "Agency": "Google Research",
+    "Deadline": "January 27, 2025",
+    "Link": "https://research.google/programs-and-events/research-scholar-program/#award-information-2"
+  },
+  {
+    "Scheme": "Call for Applications to Host a Faculty Development Programme (FDP) on Innovation & Entrepreneurship",
+    "Agency": "MoE",
+    "Deadline": "January 29, 2025",
+    "Link": "https://docs.google.com/forms/d/e/1FAIpQLSc6zWgjpoZ_62E8NpmEyJmGJGnTHqLSldSEgYJ_P_k0hxZUXQ/viewform"
+  },
+  {
+    "Scheme": "CALL FOR APPLICATIONS UNDER DBT- RESEARCH ASSOCIATESHIP (DBT-RA) IN BIOTECHNOLOGY & LIFE SCIENCES FOR 2024-25/ Call II",
+    "Agency": "DBT",
+    "Deadline": "January 3, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Detailed%20Advertisement_RA_Call_II_2024-25_0.pdf"
+  },
+  {
+    "Scheme": "CALL FOR RESEARCH PROPOSALS",
+    "Agency": "ICMR",
+    "Deadline": "January 30, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1735300180_callforproposalsstartupgrant.pdf"
+  },
+  {
+    "Scheme": "IKS Research Center Proposals Program 2026-27",
+    "Agency": "IKS",
+    "Deadline": "January 30, 2026",
+    "Link": "https://iksindia.org/iks-center-form.php"
+  },
+  {
+    "Scheme": "NSTMIS Call for proposal 2024-25",
+    "Agency": "DST",
+    "Deadline": "January 31, 2025",
+    "Link": "https://dst.gov.in/callforproposals/nstmis-call-proposal-2024-25"
+  },
+  {
+    "Scheme": "CALL FOR PROPOSALS for Establishment of Bioinformatics & Computational Biology Centers Under BIO-GRID in the programme Area BTIS-Network (PD-137)",
+    "Agency": "DBT",
+    "Deadline": "January 31, 2026",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Advertisement-BIC.pdf"
+  },
+  {
+    "Scheme": "Sponsored Research Program (RESPOND) Basket-2025",
+    "Agency": "ISRO",
+    "Deadline": "January 31, 2026",
+    "Link": "https://www.isro.gov.in/media_isro/pdf/Respond_Basket_2025.pdf"
+  },
+  {
+    "Scheme": "Research Development and Innovation Fund",
+    "Agency": "ANRF",
+    "Deadline": "January 31, 2026",
+    "Link": "https://rdifund.anrf.gov.in/images/pdf/IG_Web_Copy.pdf"
+  },
+  {
+    "Scheme": "Call for Proposal Under NCSTC Division",
+    "Agency": "DST",
+    "Deadline": "January 31, 2026",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2344"
+  },
+  {
+    "Scheme": "Space Science and Technology Awareness Training Programme",
+    "Agency": "ISRO",
+    "Deadline": "January 7, 2025",
+    "Link": "https://www.isro.gov.in/Poster_START2025_Website.html / https://jigyasa.iirs.gov.in/START"
+  },
+  {
+    "Scheme": "Calls for proposal for 2027-2028 Fulbright-Nehru Doctoral Research Fellowships",
+    "Agency": "CSIR",
+    "Deadline": "July 1, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-2027-2028-fulbright-nehru-doctoral-research"
+  },
+  {
+    "Scheme": "Call For Proposals on Breakthrough Solutions and Cost-Disruptive Innovations for Screening and Diagnosis",
+    "Agency": "CSIR (BIRAC)",
+    "Deadline": "July 1, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposals-breakthrough-solutions-and-cost-disruptive"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call on Functional Foods for Fostering Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "July 10, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Annexure-1_Implementation_Plan_0.pdf"
+  },
+  {
+    "Scheme": "Blue Star Innovation Programme",
+    "Agency": "CII CIES",
+    "Deadline": "July 10, 2025",
+    "Link": "https://startupaffiliation.ciicies.in/programs/apply/blu3722/blue-star-innovation-programme  / https://www.ciicies.in/"
+  },
+  {
+    "Scheme": "ANRF-Mission for Advancement in High-impact Areas (MAHA) for Water\r\nMAHA Water Program",
+    "Agency": "ANRF",
+    "Deadline": "July 10, 2026",
+    "Link": "https://anrfonline.in/ANRF/mahawp_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "MSME Idea Hackathon 5.0",
+    "Agency": "MSME",
+    "Deadline": "July 14, 2025",
+    "Link": "https://my.msme.gov.in/inc/"
+  },
+  {
+    "Scheme": "Advanced Research Grant (ARG) (earlier Core Research Grant-CRG)",
+    "Agency": "ANRF",
+    "Deadline": "July 15, 2025",
+    "Link": "https://anrfonline.in/ANRF/HomePage"
+  },
+  {
+    "Scheme": "ARG-MATRICS",
+    "Agency": "ANRF",
+    "Deadline": "July 15, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/arg4_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "Call For Proposals on Prime Minister Research Chair (PMRC) Scheme",
+    "Agency": "CSIR",
+    "Deadline": "July 15, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposals-prime-minister-research-chair-pmrc-scheme-last"
+  },
+  {
+    "Scheme": "Call For Proposals on Breakthrough Solutions and Cost-Disruptive Innovations for Screening and Diagnosis",
+    "Agency": "CSIR",
+    "Deadline": "July 15, 2026",
+    "Link": "https://www.birac.nic.in/cfp_view.php?id=118&scheme_type=6"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on ‘Bio AI’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "CSIR",
+    "Deadline": "July 15, 2026",
+    "Link": "https://www.birac.nic.in/cfp_view.php?id=114&scheme_type=46"
+  },
+  {
+    "Scheme": "Call for Proposals 5.0 - IIT Mandi iHub and HCi Foundation",
+    "Agency": "ihub IIT Mandi",
+    "Deadline": "July 20, 2025",
+    "Link": "https://www.ihubiitmandi.in/wp-content/uploads/2025/06/CfP5.0_Advertisement-2.pdf"
+  },
+  {
+    "Scheme": "TDP 9 - Call for Proposal under the Technology Development Program of the TIH IIT Bombay",
+    "Agency": "TIH Foundation",
+    "Deadline": "July 20, 2025",
+    "Link": "https://tihiitb.org/programs/technology-product-development/cfp-2025/"
+  },
+  {
+    "Scheme": "Undergraduate Teaching Laboratories in Quantum Technologies",
+    "Agency": "DST",
+    "Deadline": "July 23, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2368 / https://dst.gov.in/callforproposals/call-proposals-undergraduate-teaching-laboratories-quantum-technologies"
+  },
+  {
+    "Scheme": "Call for proposal from National Institute of Solar Energy (NISE), Ministry of New and Renewable Energy (MNRE)",
+    "Agency": "CSIR",
+    "Deadline": "July 29, 2025",
+    "Link": "https://www.csir.res.in/en/news-calls-and-events/call-proposal-national-institute-solar-energy-nise-ministry-new-and-renewable"
+  },
+  {
+    "Scheme": "BRICS STI Framework Programme 7th Coordinated Call for BRICS Multilateral Projects 2026",
+    "Agency": "DST",
+    "Deadline": "July 3, 2026",
+    "Link": "https://dst.gov.in/callforproposals/brics-sti-framework-programme-7th-coordinated-call-brics-multilateral-projects-2026"
+  },
+  {
+    "Scheme": "India-Taiwan programme",
+    "Agency": "INAE",
+    "Deadline": "July 31, 2024",
+    "Link": "https://www.inae.in/india-taiwan-programme/"
+  },
+  {
+    "Scheme": "Call for proposal from Ministry of Steel",
+    "Agency": "Ministry of Steel",
+    "Deadline": "July 31, 2024",
+    "Link": "https://research.steel.gov.in/Applicant"
+  },
+  {
+    "Scheme": "India-Italy Joint Call for Proposals 2024",
+    "Agency": "DST",
+    "Deadline": "July 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/india-italy-joint-call-proposals-2024"
+  },
+  {
+    "Scheme": "Call for Proposal 2024 under NCSTC Division",
+    "Agency": "DST",
+    "Deadline": "July 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-2024-under-ncstc-division"
+  },
+  {
+    "Scheme": "ISRF Call for 2024-25",
+    "Agency": "DST",
+    "Deadline": "July 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/announcement-isrf-call-2024-25-last-date-extended-till-31st-july-2024"
+  },
+  {
+    "Scheme": "India Sri Lanka Joint Call for Research Proposal",
+    "Agency": "DST",
+    "Deadline": "July 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/india-sri-lanka-joint-call-research-proposal-last-date-extended-till-31st-july-2024"
+  },
+  {
+    "Scheme": "India-Tunisia Call for proposals 2025",
+    "Agency": "DST",
+    "Deadline": "July 31, 2025",
+    "Link": "https://dst.gov.in/callforproposals/india-tunisia-call-proposals-2025 / https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2369"
+  },
+  {
+    "Scheme": "Biomanufacturing of Bio-Based Chemicals, Biopolymers and Active Pharmaceutical Ingredients (APIs) in Production Strains",
+    "Agency": "DBT",
+    "Deadline": "July 31, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Joint%20DBT-BIRAC-CFP%20on%20Production%20strains-12.6.2025-Final.pdf"
+  },
+  {
+    "Scheme": "Waste Management Technologies",
+    "Agency": "DST",
+    "Deadline": "July 31, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=1047"
+  },
+  {
+    "Scheme": "Advanced Manufacturing Technology",
+    "Agency": "DST",
+    "Deadline": "July 31, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=1048"
+  },
+  {
+    "Scheme": "India-Taiwan Joint Call(supported by DST)",
+    "Agency": "INAE",
+    "Deadline": "July 31, 2025",
+    "Link": "https://www.inae.in/india-taiwan-programme/"
+  },
+  {
+    "Scheme": "Inclusivity Research Grant (IRG)",
+    "Agency": "ANRF",
+    "Deadline": "July 31, 2025",
+    "Link": "https://anrfonline.in/ANRF/inrg_anrf?HomePage=New  / https://www.indiascienceandtechnology.gov.in/programme-schemes/research-and-development/inclusivity-research-grant-irg"
+  },
+  {
+    "Scheme": "Call for applications for the ICSSR’s Doctoral Fellowships for the Financial Year 2026-27",
+    "Agency": "ICSSR",
+    "Deadline": "July 31, 2026",
+    "Link": "https://icssr.org/announcements/call-applications-icssrs-doctoral-fellowships-financial-year-2026-27"
+  },
+  {
+    "Scheme": "Call Open for submission of proposals under Collaborative Scientific Research Programme (CSRP) (Project/ seminar), Industry-Academia Research & Development Programme (IARDP) (Project/ seminar)",
+    "Agency": "CEFIPRA",
+    "Deadline": "July 31, 2026",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/"
+  },
+  {
+    "Scheme": "Open Call for Indo-German Bilateral Workshops",
+    "Agency": "IGSTC",
+    "Deadline": "July 31, 2026",
+    "Link": "https://www.igstc.org/home/open_call"
+  },
+  {
+    "Scheme": "Call for proposal on Building India-US partnership to drive innovation in Critical Minerals and Quantum Technology",
+    "Agency": "CSIR",
+    "Deadline": "July 31, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposal-building-india-us-partnership-drive-innovation"
+  },
+  {
+    "Scheme": "National Award to Teachers 2025",
+    "Agency": "RP",
+    "Deadline": "July 7, 2025",
+    "Link": "https://awards.gov.in/Home/AwardLibrary"
+  },
+  {
+    "Scheme": "Call for Proposals under ICSSR Yuva Shodh Pratibha Scheme: Youth and Decolonisation 2026",
+    "Agency": "ICSSR",
+    "Deadline": "July 7, 2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/call-proposals-under-icssr-yuva-shodh-pratibha-scheme-youth-and-decolonisation-2026"
+  },
+  {
+    "Scheme": "Pre-proposals-Leapfrog Demonstrators for Societal Innovation",
+    "Agency": "ANRF",
+    "Deadline": "June 1, 2026",
+    "Link": "https://anrfonline.in/ANRF/HomePag"
+  },
+  {
+    "Scheme": "IGNITE ACORN-AMR FAST GRANTS 2025 (Round 4)",
+    "Agency": "ignite",
+    "Deadline": "June 10, 2025",
+    "Link": "https://ignitelsf.in/static/pdfs/IGNITE%20ACORN-AMR%20FAST%20GRANTS%202025%20(Round%204).pdf"
+  },
+  {
+    "Scheme": "Applications for the fourth edition of Aarohan Social Innovation Awards",
+    "Agency": "Infosys",
+    "Deadline": "June 15, 2025",
+    "Link": "https://www.infosys.com/newsroom/press-releases/2025/aarohan-social-innovation-awards2025.html / https://www.infosys.org/infosys-foundation/aarohan-social-innovation-awards.html"
+  },
+  {
+    "Scheme": "ANRF MAHA Drones: Components & Sub-Assemblies Research & Innovation Program",
+    "Agency": "ANRF",
+    "Deadline": "June 2, 2026",
+    "Link": "https://anrfonline.in/ANRF/drone_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "11th INDIA-SPAIN Joint Call for R&D&I Projects 2024",
+    "Agency": "DST",
+    "Deadline": "June 20, 2025",
+    "Link": "https://dst.gov.in/callforproposals/11th-india-spain-joint-call-rdi-projects-2024"
+  },
+  {
+    "Scheme": "HUMAN RESOURCE DEVELOPMENT (HRD) SCHEME FOR HEALTH RESEARCH",
+    "Agency": "ICMR",
+    "Deadline": "June 20, 2025",
+    "Link": "https://www.icmr.gov.in/post/online-research-proposals-are-invited-for-the-year-2025-26-from-eligible-applicants-for-fellowships-grants-under-human-resource-development-scheme-for-health-research-of-dhr-last-date-extended-june-20-2025"
+  },
+  {
+    "Scheme": "The Call for Proposals focuses on capturing direct CO2 emissions and their utilization for demonstrating CCU technologies in the steel sector",
+    "Agency": "DST",
+    "Deadline": "June 23, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposals-focuses-capturing-direct-co2-emissions-and-their-utilization"
+  },
+  {
+    "Scheme": "NATIONAL SCIENCE CHAIR",
+    "Agency": "ANRF",
+    "Deadline": "June 27, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/nationalScienceChair?HomePage=New"
+  },
+  {
+    "Scheme": "DBT BIRAC Joint Call for Proposals on मूलांकुर Bioenablers: Biofoundries and Biomanufacturing hubs under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "June 30, 2025",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals/dbt-birac-joint-call-proposals-%E0%A4%AE%E0%A5%82%E0%A4%B2%E0%A4%BE%E0%A4%82%E0%A4%95%E0%A5%81%E0%A4%B0-bioenablers-biofoundries-and / https://dbtindia.gov.in/sites/default/files/Call%20for%20proposal_0.pdf"
+  },
+  {
+    "Scheme": "Call for Intramural Ignition-Grant Proposals (2025) for ICMR scientists",
+    "Agency": "ICMR",
+    "Deadline": "June 30, 2025",
+    "Link": "https://www.icmr.gov.in/post/call-for-intramural-ignition-grant-proposals-2025-for-icmr-scientists-last-date-june-30-2025-5-00-pm-ist"
+  },
+  {
+    "Scheme": "Call for ICTS Program Proposals",
+    "Agency": "ICTS",
+    "Deadline": "June 30, 2025",
+    "Link": "https://register1.icts.res.in/organize-program/pc-11"
+  },
+  {
+    "Scheme": "National Post Doctoral Fellowship (N-PDF)",
+    "Agency": "ANRF",
+    "Deadline": "June 30, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/npdf?HomePage=New"
+  },
+  {
+    "Scheme": "Ramanujan Fellowship",
+    "Agency": "ANRF",
+    "Deadline": "June 30, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/Ramanujan_fellowship"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on ‘Bio AI’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "BIRAC",
+    "Deadline": "June 30, 2026",
+    "Link": "https://birac.nic.in/cfp_view.php?id=114&scheme_type=46"
+  },
+  {
+    "Scheme": "DBT BIRAC Joint Rolling Call for Proposals on Bio-AI for establishing मूलांकुर hubs under BioE3 Policy for Biomanufacturing",
+    "Agency": "DBT",
+    "Deadline": "June 30, 2026",
+    "Link": "httphttps://dbtindia.gov.in/sites/default/files/BIO_AI_implimentation_plan_0.pdfs://dbtindia.gov.in/sites/default/files/BioAI%20LOI%20Call_RFP_0.pdf     https://dbtindia.gov.in/sites/default/files/BIO_AI_implimentation_plan_0.pdf"
+  },
+  {
+    "Scheme": "Drones-Components and Sub-assemblies Research and Innovation Program",
+    "Agency": "ANRF",
+    "Deadline": "June 5, 2026",
+    "Link": "https://anrfonline.in/ANRF/drone_anrf?HomePage=New#:~:text=With%20this%20basis%2C%20ANRF%20is,capabilities%20in%20the%20drone%20sector."
+  },
+  {
+    "Scheme": "India-Austria Science & Technology Cooperation, Call for Proposals -2026",
+    "Agency": "DST",
+    "Deadline": "June 5, 2026",
+    "Link": "https://dst.gov.in/callforproposals/india-austria-science-technology-cooperation-call-proposals-2026"
   },
   {
     "Scheme": "Indo-German Joint Call on Bioeconomy 2028",
     "Agency": "DBT",
-    "Deadline": "2027-03-26",
-    "Link": "https://dbtindia.gov.in/"
+    "Deadline": "Mar 27,2027",
+    "Link": "https://drive.google.com/file/d/1CDlxuC_wclHhiLybaf8f_NKXz_IVdkyq/view"
+  },
+  {
+    "Scheme": "Call for Expression of Interest (EoIs) in 'Cancer Associated Cachexia, Pain and Anemia'",
+    "Agency": "DBT",
+    "Deadline": "March 12, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Call%20for%20EoI_Cancer%20Program.pdf"
+  },
+  {
+    "Scheme": "Call for Proposals on Methane Monitoring and Mitigation Technologies (M3T)",
+    "Agency": "DST",
+    "Deadline": "March 13, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2357"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on ‘Precision Biotherapeutics-Cell and Gene Therapy’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "March 15, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/BioE3%20Precision%20Biotherapeutics_Cell%20and%20Gene%20Therapy.pdf / https://dbtindia.gov.in/sites/default/files/Annexure-I%20_Implementation%20Plan.pdf"
+  },
+  {
+    "Scheme": "Call for Proposals (CFP) under Scheduled Cast Sub Plan (SCSP) Mission सह-SANKALP",
+    "Agency": "DST",
+    "Deadline": "March 15,2026",
+    "Link": "https://dst.gov.in/callforproposals/call-proposals-cfp-under-scheduled-cast-sub-plan-scsp-mission-%E0%A4%B8%E0%A4%B9-sankalp"
+  },
+  {
+    "Scheme": "Mission सह-SANKALP",
+    "Agency": "DST",
+    "Deadline": "March 15,2026",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2373"
+  },
+  {
+    "Scheme": "Investigator-Initiated Research Proposals for ICMR Small Extramural Grants (ANVESHAN Extramural Grants)",
+    "Agency": "ICMR",
+    "Deadline": "March 16,2026",
+    "Link": "https://epms.icmr.org.in/extramuralstaticweb/callforproposal/Call_Advt_Small_Anveshan_Grants_2026_19th_December_2025.pdf"
+  },
+  {
+    "Scheme": "Call for Applications for Suzuki Next Bharat Fellowship",
+    "Agency": "NEXT BHARAT",
+    "Deadline": "March 22, 2025",
+    "Link": "https://drive.google.com/file/d/1dvP5qyS3s8cA3ESLfVAJdvAYVoFohz0l/view"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on ‘Smart Proteins’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "March 25, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Advertisement_CFP_Biomanufacturing_Smart_Proteins_21.02.2025_0.pdf"
+  },
+  {
+    "Scheme": "Human Frontier Science Program Research Grants",
+    "Agency": "DBT",
+    "Deadline": "March 27, 2025",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals/human-frontier-science-program-research-grants and https://dbtindia.gov.in/sites/default/files/HFSP%20Research%20Grant_EditedBK.pdf"
+  },
+  {
+    "Scheme": "Transforming Technology Solution through Advanced Materials and Critical Minerals",
+    "Agency": "USISTEF",
+    "Deadline": "March 27, 2025",
+    "Link": "https://icet.iusstf.org/login"
+  },
+  {
+    "Scheme": "Call for Collaborative and Coordinated Research Project (CRP) Proposals from\r\nPrincipal Investigators (PI) of Non-DAE Institutes",
+    "Agency": "BRNS",
+    "Deadline": "March 3,2026",
+    "Link": "https://brns.res.in/public_files/BRNS_Announcement_for_CRP-2025-Phase%203.pdf"
+  },
+  {
+    "Scheme": "Call for proposals for Biotech Hubs in the North Eastern Region",
+    "Agency": "DBT",
+    "Deadline": "March 30,2026",
+    "Link": "https://dbt.gov.in/storage/media/KybJUCogkwLtrmi4UtfesyllYzkTL67eJYjOcndA.pdf"
+  },
+  {
+    "Scheme": "Emerging Frontiers in Biotechnology",
+    "Agency": "DBT",
+    "Deadline": "March 31",
+    "Link": "https://dbtepromis.nic.in/Documents/Emerging_Frontiers_in_Biotechnology_EFB.pdf"
+  },
+  {
+    "Scheme": "Indo-German Centre for Science and Technology (BMBF/DST) Paired Early Career Fellowship in Applied Research (PECFAR)",
+    "Agency": "IGSTC",
+    "Deadline": "March 31",
+    "Link": "https://www.fz-juelich.de/en/research/research-fields/young-scientists/all-funding-opportunities-by-alphabetic-order/indo-german_centre_for_science_and_technology / https://www.igstc.org/home/call_text_2025"
+  },
+  {
+    "Scheme": "Scheme for Young Scientists and Technologists",
+    "Agency": "DST",
+    "Deadline": "March 31, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=1091 / https://dst.gov.in/callforproposals/call-project-proposals-under-scheme-young-scientist-and-technologist-syst"
+  },
+  {
+    "Scheme": "ASI Excellence in Astronautics Awards: 2024",
+    "Agency": "ASI",
+    "Deadline": "March 31, 2025",
+    "Link": "https://drive.google.com/drive/folders/1Q8jX241L95ebuFor6ounaHRpKfNAKN8F"
+  },
+  {
+    "Scheme": "IGSTC Industrial Fellowships 2025",
+    "Agency": "IGSTC",
+    "Deadline": "March 31, 2025",
+    "Link": "https://www.igstc.org//home/industrial_fellowships_2025"
+  },
+  {
+    "Scheme": "J. C. Bose Grant (JBG)",
+    "Agency": "ANRF",
+    "Deadline": "March 31, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/jcbose_anrf"
+  },
+  {
+    "Scheme": "Advertisement for Request for Applications (RFA) – Star College Programme (Rural and NER Category)",
+    "Agency": "DBT",
+    "Deadline": "March 31, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Star%20College%20Programme%20Guidelines%20for%202025%20Call_0.pdf / https://dbtindia.gov.in/sites/default/files/RFA-2025_0.pdf"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on “Carbon Capture and its Utilization” for “Fostering High Performance Biomanufacturing” under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "March 31, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/BIOE3_Call%20for%20Proposal%20under%20Carbon%20Capture%20and%20Its%20Utilization_0.pdf"
+  },
+  {
+    "Scheme": "call for proposal of India Science and Research Fellowship (ISRF) 2025-26",
+    "Agency": "DST",
+    "Deadline": "March 31,2026",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-india-science-and-research-fellowship-isrf-2025-26"
+  },
+  {
+    "Scheme": "Women Involvement in Science and Engineering Research (WISER)",
+    "Agency": "IGSTC",
+    "Deadline": "March 31,2026",
+    "Link": "https://www.igstc.org/home/wiser_current_call"
+  },
+  {
+    "Scheme": "IGSTC Industrial Fellowships",
+    "Agency": "IGSTC",
+    "Deadline": "March 31,2026",
+    "Link": "https://www.igstc.org/home/industrial_current_fellowships"
+  },
+  {
+    "Scheme": "IGSTC Matchmaking: 2+2 Call 2026 on Economic and Sustainable Solutions and WISER Call 2026",
+    "Agency": "IGSTC",
+    "Deadline": "March 31,2026",
+    "Link": "https://www.b2match.com/e/matchmaking-igstc-call-2026"
+  },
+  {
+    "Scheme": "Application for CEFIPRA High Impact Programme",
+    "Agency": "CEFIPRA",
+    "Deadline": "March 5, 2025",
+    "Link": "https://www.cefipra.org/Docs/MarqueeDocs/Guidelines_for_Submission_CEFIPRA_High_Impact_Research_Network_Programme_2024.pdf"
+  },
+  {
+    "Scheme": "India - Netherlands Hydrogen Fellowship Programme",
+    "Agency": "DST",
+    "Deadline": "March 6,2026",
+    "Link": "https://dst.gov.in/callforproposals/india-netherlands-hydrogen-fellowship-programme \nhttps://dst.gov.in/sites/default/files/CfP%20India%20Netherlands%20Fellowship.pdf"
+  },
+  {
+    "Scheme": "ANRF Catalytic Partnership Program",
+    "Agency": "SERB",
+    "Deadline": "May 1, 2026",
+    "Link": "https://serb.gov.in/assets/pdf/ANRF_Catalytic_Partnership_Program.pdf"
+  },
+  {
+    "Scheme": "ANRF Catalytic Partnership Program",
+    "Agency": "ANRF",
+    "Deadline": "May 1, 2026",
+    "Link": "https://anrfonline.in/ANRF/cpp_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "DBT BIRAC Joint Call for Proposals on Bio-AI for establishing मूलांकुर hubs under BioE3 Policy for Biomanufacturing",
+    "Agency": "DBT",
+    "Deadline": "May 10, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/Annexure%201%20Bio-AI_0.pdf"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint Call for Proposals on ‘Enzymes’ for Fostering High Performance Biomanufacturing under BioE3",
+    "Agency": "DBT / BIRAC",
+    "Deadline": "May 10, 2025",
+    "Link": "https://www.birac.nic.in/desc_new.php?id=1239"
+  },
+  {
+    "Scheme": "Fisheries Startup Grand Challenge 2.0",
+    "Agency": "DOF",
+    "Deadline": "May 11, 2025",
+    "Link": "https://dof.gov.in/circulars/fisheries-startup-grand-challenge-20 / https://www.startupindia.gov.in/content/sih/en/ams-application/challenge.html?applicationId=67c93cc2e4b0229a79730c0b"
+  },
+  {
+    "Scheme": "Calls for proposal for Israel – India (I4F) General Call for Proposals (CFP 14)",
+    "Agency": "CSIR",
+    "Deadline": "May 11, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-israel-india-i4f-general-call-proposals-cfp-14"
+  },
+  {
+    "Scheme": "Fund for Improvement of S&T Infrastructure in Universities and Higher Educational Institutions (FIST)",
+    "Agency": "DST",
+    "Deadline": "May 15, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=12"
+  },
+  {
+    "Scheme": "Call for proposals for Development, Validation and Pre-Commercialization of Products/Technologies by BIRAC",
+    "Agency": "BIRAC",
+    "Deadline": "May 15, 2025",
+    "Link": "https://www.birac.nic.in/desc_new.php?id=1238"
+  },
+  {
+    "Scheme": "DBT-BIRAC Joint call for Proposals on 'Climate Resilient Agriculture’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT / BIRAC",
+    "Deadline": "May 15, 2025",
+    "Link": "https://www.birac.nic.in/desc_new.php?id=1237"
+  },
+  {
+    "Scheme": "Development of Next-Generation Vaccines, Diagnostics, and Therapeutics",
+    "Agency": "DBT",
+    "Deadline": "May 15, 2026",
+    "Link": "https://dbt.gov.in/storage/media/3evyiwTCG0lXpC85dyTMzFv6Kup10H6S1qwLtLvW.pdf"
+  },
+  {
+    "Scheme": "India-Singapore Joint Programme",
+    "Agency": "DST",
+    "Deadline": "May 16, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2359"
+  },
+  {
+    "Scheme": "Call for proposal for Young Faculty Reaseach Fellowship (YFRF)",
+    "Agency": "EIT (Ministry of Electronics & Information Technology",
+    "Deadline": "May 16, 2025",
+    "Link": "https://phd.dic.gov.in/guidelines/YFRF-Guidelines.pdf / https://phd.dic.gov.in/guidelines/UserManualYFRF.pdf"
+  },
+  {
+    "Scheme": "Opportunity for collaboration with EU | a. CSIR-EU Call for MSCA-SE-2026 | b. Networking and Brokerage Event for MSCA-Staff Exchanges on 16 February 2026; 10:30–12:30 CET / 3:00pm–5:00pm IST.",
+    "Agency": "CSIR",
+    "Deadline": "May 16, 2026",
+    "Link": "https://www.csir.res.in/en/news-calls-and-events/opportunity-collaboration-eu-csir-eu-call-msca-se-2026-b-networking-and"
+  },
+  {
+    "Scheme": "STI Hub for SC Community",
+    "Agency": "DST",
+    "Deadline": "May 16, 2026",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2133"
+  },
+  {
+    "Scheme": "11th India-Spain Joint Call for R&D&I Projects 2024",
+    "Agency": "DST-TDB-CDTI",
+    "Deadline": "May 20, 2025",
+    "Link": "https://euraxess.ec.europa.eu/worldwide/india/news/india-spain-joint-call-rdi-projects-2024"
+  },
+  {
+    "Scheme": "IGSTC 2+2 Call 2025",
+    "Agency": "IGSTC",
+    "Deadline": "May 20, 2025",
+    "Link": "https://www.igstc.org/home/projects_call_text"
+  },
+  {
+    "Scheme": "Science and Heritage Research Initiative (Shri) Cell",
+    "Agency": "DST",
+    "Deadline": "May 20, 2025",
+    "Link": "https://www.indiascienceandtechnology.gov.in/programme-schemes/research-and-development/science-and-heritage-research-initiative-shri / https://dst.gov.in/science-and-heritage-research-initiative-shri"
+  },
+  {
+    "Scheme": "Anveshan-center of Excellence",
+    "Agency": "IIM IDR",
+    "Deadline": "May 25, 2025",
+    "Link": "https://iimidr.ac.in/announcements/research-grant-proposal/"
+  },
+  {
+    "Scheme": "Call for Proposal under SHRI",
+    "Agency": "DST",
+    "Deadline": "May 26, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-under-shri"
+  },
+  {
+    "Scheme": "Pre-announcement: India-France call for proposals in Applied Mathematics and Artificial Intelligence-DST",
+    "Agency": "DST",
+    "Deadline": "May 26, 2026",
+    "Link": "https://dst.gov.in/news/pre-announcement%3A-india-france-call-for-proposals-in-applied-mathematics-and-artificial-intelligence-dst"
+  },
+  {
+    "Scheme": "NRF MAHA Drones: Components & Sub-Assemblies Research & Innovation Program In collaboration with the ICMR and MoES",
+    "Agency": "ANRF",
+    "Deadline": "May 26, 2026",
+    "Link": "https://anrfonline.in/ANRF/drone_anrf?HomePage=New#::~:text=With%20this%20basis%2C%20ANRF%20is,capabilities%20in%20the%20drone%20sector."
+  },
+  {
+    "Scheme": "VAIshwik BHArtiya Vaigyanik (VAIBHAV) Fellowship Call-2025",
+    "Agency": "DST",
+    "Deadline": "May 30, 2025",
+    "Link": "https://dst.gov.in/callforproposals/vaishwik-bhartiya-vaigyanik-vaibhav-fellowship-call-2025"
+  },
+  {
+    "Scheme": "Call for Proposals under EVolutionS Program to support Startups in Electric Vehicle Component Manufacturing",
+    "Agency": "DST",
+    "Deadline": "May 30, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposals-under-evolutions-program-support-startups-electric-vehicle-component"
+  },
+  {
+    "Scheme": "Call for Proposal under Policy Research Cell (PRC)",
+    "Agency": "DST",
+    "Deadline": "May 30, 2025",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-under-policy-research-cell-prc"
+  },
+  {
+    "Scheme": "Support to Institutions and Scientific Professionals/Associations/Bodies",
+    "Agency": "ICMR",
+    "Deadline": "May 30, 2026",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1776768718_advertisement_callforproposalhrdscheme2026-27.pdf"
+  },
+  {
+    "Scheme": "FELLOWSHIPS/GRANTS UNDER \"HUMAN RESOURCE DEVELOPMENT (HRD) SCHEME FOR HEALTH RESEARCH\" OF DEPARTMENT OF HEALTH RESEARCH",
+    "Agency": "DHR",
+    "Deadline": "May 31, 2025",
+    "Link": "https://dhr.gov.in/sites/default/files/whats_new/CALL_FOR_RESEARCH_PROPOSAL.pdf"
+  },
+  {
+    "Scheme": "Precision Biotherapeutics- mRNA Therapeutics for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "May 31, 2025",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals/dbt-birac-joint-call-proposals-%E2%80%98precision-biotherapeutics-mrna"
+  },
+  {
+    "Scheme": "Precision Biotherapeutics- monoclonal antibodies’ for Fostering High Performance Biomanufacturing under BioE3 Policy",
+    "Agency": "DBT",
+    "Deadline": "May 31, 2025",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals/dbt-birac-joint-call-proposals-%E2%80%98precision-biotherapeutics-monoclonal"
+  },
+  {
+    "Scheme": "Invites Science and Technology Project Proposals under R&D Component of Science and Technology Programme of Ministry of Mines",
+    "Agency": "Ministry of Mines",
+    "Deadline": "May 31, 2025",
+    "Link": "https://mines.gov.in/admin/download/680624871c8d71745233031.pdf"
+  },
+  {
+    "Scheme": "IGSTC 2+2 Call 2026",
+    "Agency": "IGSTC",
+    "Deadline": "May 31, 2026",
+    "Link": "https://www.igstc.org/home/projects_call_text"
+  },
+  {
+    "Scheme": "DBT, ICMR & SNSF Joint Research Projects",
+    "Agency": "DBT",
+    "Deadline": "May 5, 2026",
+    "Link": "https://dbtindia.gov.in/sites/default/files/DBT-ICMR%20%20SNSF%20Call%20for%20%20Proposals.pdf"
+  },
+  {
+    "Scheme": "Biotechnological Interventions for Improvement of High Value Cash Crops",
+    "Agency": "DBT",
+    "Deadline": "May 5, 2026",
+    "Link": "https://dbt.gov.in/storage/media/wVU64NlxMyCCIAFQQrlL7hllrPkq6Edlyn9ITL9D.pdf"
+  },
+  {
+    "Scheme": "Indo-French Call for Joint Research and Innovation Project Proposals in \"Green Hydrogen Innovations for Sustainable Energy Solutions\" 2025 Edition",
+    "Agency": "DST",
+    "Deadline": "May 6, 2025",
+    "Link": "https://dst.gov.in/callforproposals/indo-french-call-joint-research-and-innovation-project-proposals-green-hydrogen"
+  },
+  {
+    "Scheme": "Calls for proposal for TWAS-CSIR Postgraduate Fellowship Programme",
+    "Agency": "CSIR",
+    "Deadline": "May 6, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-twas-csir-postgraduate-fellowship-programme"
+  },
+  {
+    "Scheme": "Support for Up-Gradation, Preventive Repair & Maintenance of Equipment",
+    "Agency": "DST",
+    "Deadline": "May 8, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2300"
+  },
+  {
+    "Scheme": "Advanced Research Grant(ARG)",
+    "Agency": "ANRF",
+    "Deadline": "May 8, 2026",
+    "Link": "https://anrfonline.in/ANRF/arg_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "MAHA Drones: R&D Program: Tentative Proposal Submission Start Date 27 April 2026",
+    "Agency": "DST",
+    "Deadline": "Not Specified",
+    "Link": "https://serb.gov.in/assets/pdf/ANRFDrones_CFP%20Lauch.pdf"
+  },
+  {
+    "Scheme": "Calls for proposal for Joint NAM S&T Centre – JSS AHER, Mysuru, India Fellowship Programme-2026",
+    "Agency": "CSIR",
+    "Deadline": "Not Specified",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/calls-proposal-joint-nam-st-centre-jss-aher-mysuru-india"
+  },
+  {
+    "Scheme": "Call for Proposal for 18th Indian Arctic Expedition (2027-2028)",
+    "Agency": "NCPOR",
+    "Deadline": "November 10, 2026",
+    "Link": "https://ncpor.res.in/arctics/display/401-advertisement"
+  },
+  {
+    "Scheme": "Call for Coordinated Research Projects (CRPs)-2025",
+    "Agency": "BRNS",
+    "Deadline": "November 13, 2025",
+    "Link": "https://brns.res.in/content_details.php?content_id=69"
+  },
+  {
+    "Scheme": "BioEnablers – Biofoundries and Biomanufacturing Hubs",
+    "Agency": "DBT",
+    "Deadline": "November 14, 2024",
+    "Link": "https://dbtindia.gov.in/whats-new/call-for-proposals\nhttps://dbtindia.gov.in/sites/default/files/DBT-BIRAC%20Joint%20Call%20for%20Proposal%2016.10.2024.pdf"
+  },
+  {
+    "Scheme": "India-Sweden Collaborative Industrial Research & Development Programme - Request for Proposal (RFP) 2025",
+    "Agency": "DST",
+    "Deadline": "November 14, 2025",
+    "Link": "https://dst.gov.in/callforproposals/india-sweden-collaborative-industrial-research-development-programme-request"
+  },
+  {
+    "Scheme": "Multi-disciplinary Studies on Particularly Vulnerable Tribal Groups",
+    "Agency": "ICSSR",
+    "Deadline": "November 15, 2025",
+    "Link": "https://icssr.org/announcements/2nd-call-multi-disciplinary-studies-particularly-vulnerable-tribal-groups-pvtgs-india"
+  },
+  {
+    "Scheme": "Special Call for Establishment of ICMR Centres for Advanced Research (CAR) under the National Initiative for Reliable Medical Device Development and Assessment Network - Assistive Technology (NIRMAN – AT)",
+    "Agency": "ICMR",
+    "Deadline": "November 15, 2026",
+    "Link": "https://www.icmr.gov.in/post/special-call-for-establishment-of-icmr-centres-for-advanced-research-car-under-the-national-initiative-for-reliable-medical-device-development-and-assessment-network-assistive-technology-nirman-at-last-date-15th-november-2026-1700-hours"
+  },
+  {
+    "Scheme": "Special Call for Proposals for Establishment of ICMR Centre for Advanced Research (CAR) for the Development of Priority Medical Devices and Diagnostic Technologies",
+    "Agency": "ICMR",
+    "Deadline": "November 15, 2026",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1790769452_specialcallforproposalsforestablishmentoficmrcentreforadvancedresearchcarforthedevelopmentofprioritymedicaldevicesanddiagnostictechnologies01102026.pdf"
+  },
+  {
+    "Scheme": "1st BRICS STI Framework Programme Innovation Call 2025",
+    "Agency": "DBT",
+    "Deadline": "November 16, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/ibrics_india_national_annexure_17102025_0.pdf"
+  },
+  {
+    "Scheme": "Prime Minister Early Career Research Grant",
+    "Agency": "ANRF",
+    "Deadline": "November 19, 2024",
+    "Link": "https://anrfonline.in/ANRF/ecrg_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "Kalam Program for IP Literacy and Awareness",
+    "Agency": "KAPILA",
+    "Deadline": "November 20, 2024",
+    "Link": "https://kapila.mic.gov.in/"
+  },
+  {
+    "Scheme": "Amrit Team Grants",
+    "Agency": "DBT",
+    "Deadline": "November 20, 2024",
+    "Link": "https://dbtindia.gov.in/latest-announcement/dbt-birac-first-call-proposals-amrit-team-grants"
+  },
+  {
+    "Scheme": "Category 2 of the D.E.S.I.G.N for BioE3 Challenge",
+    "Agency": "DBT",
+    "Deadline": "November 20, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/RFP_Category%202%20Version%2019%20-%2023rd%20October%202025_track%20mode_SK-FINAL.pdf"
+  },
+  {
+    "Scheme": "Category 1 of the D.E.S.I.G.N for BioE3 Challenge",
+    "Agency": "DBT",
+    "Deadline": "November 20, 2025",
+    "Link": "https://dbtindia.gov.in/sites/default/files/DESIGN%20foir%20BioE3_Category%201%20Final%20%281%29.pdf"
+  },
+  {
+    "Scheme": "DST-CETP (Clean Energy Transition Partnership) Joint Call 2024",
+    "Agency": "DST",
+    "Deadline": "November 21, 2024",
+    "Link": "https://dst.gov.in/callforproposals/dst-cetp-joint-call-2024"
+  },
+  {
+    "Scheme": "Encouragement to apply for CAR grants for providing support for clinical studies to medical device & diagnostic technologies being developed under ICMR-DHR-CCoEs program at various IITs under ICMR-MDMS",
+    "Agency": "ICMR",
+    "Deadline": "November 21, 2024",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1728036047_call_mdms_car.pdf"
+  },
+  {
+    "Scheme": "2D Material Research Fab and Innovation Hub (2D Innovation Hub)",
+    "Agency": "ANRF",
+    "Deadline": "November 22, 2025",
+    "Link": "https://anrfonline.in/ANRF/mih_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "Call for Applications under DHR-HRD Scheme exclusively for the North Eastern Region for the Year 2025-26",
+    "Agency": "ICMR",
+    "Deadline": "November 24, 2025",
+    "Link": "https://www.icmr.gov.in/post/call-for-applications-under-dhr-hrd-scheme-exclusively-for-the-north-eastern-region-for-the-year-2025-26-extended-till-november-24-2025"
+  },
+  {
+    "Scheme": "Mission for Advancement in High-impact Areas (MAHA) : EV-Mission",
+    "Agency": "ANRF",
+    "Deadline": "November 25, 2024",
+    "Link": "https://anrfonline.in/ANRF/maha_Instructions?HomePage=New#proposal-calls"
+  },
+  {
+    "Scheme": "ANRF MISSION AI for Science and Engineering (AI-SE)",
+    "Agency": "ANRF",
+    "Deadline": "November 25, 2025",
+    "Link": "https://anrfonline.in/ANRF/aise_anrf"
+  },
+  {
+    "Scheme": "Call for proposals for Fellowships for North Eastern Region under HRD scheme for Health Research of DHR(MoHFW) in the emerging fields of medical/clinical/health sciences for the year 2025-26",
+    "Agency": "ICMR",
+    "Deadline": "November 3, 2025",
+    "Link": "https://www.icmr.gov.in/post/call-for-proposals-for-fellowships-for-north-eastern-region-under-hrd-scheme-for-health-research-of-dhr-mohfw-in-the-emerging-fields-of-medical-clinical-health-sciences-for-the-year-2025-26-last-date-november-03-2025-link-https-schemes-dhr-gov-in"
+  },
+  {
+    "Scheme": "Rashtriya Ekta (National Unity) Seminars",
+    "Agency": "ICSSR",
+    "Deadline": "November 30, 2024",
+    "Link": "https://icssr.org/icssr-invites-proposals-organising-national-and-international-seminars-commemorate-sardar"
+  },
+  {
+    "Scheme": "ICSSR invites proposals for organising National and International Seminars to commemorate Sardar Vallabhbhai Patel’s 150th birth anniversary",
+    "Agency": "ICSSR",
+    "Deadline": "November 30, 2024",
+    "Link": "https://icssr.org/icssr-invites-proposals-organising-national-and-international-seminars-commemorate-sardarr"
+  },
+  {
+    "Scheme": "2nd Call for Applications for ICSSR Senior Fellowship for F.Y. 2026-2027",
+    "Agency": "ICSSR",
+    "Deadline": "November 30, 2026",
+    "Link": "https://www.icssr.org/index.php/hi/node/701"
+  },
+  {
+    "Scheme": "M YASASVI Scheme 2026 (Young Achievers Scholarship Award Scheme for Vibrant India)",
+    "Agency": "NSP",
+    "Deadline": "November 30, 2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/pm-yasasvi-scheme-2026-young-achievers-scholarship-award-scheme-vibrant-india"
+  },
+  {
+    "Scheme": "Call for Investigator-Initiated Research Proposals for First in World Challenge Grants (2026)",
+    "Agency": "ICMR",
+    "Deadline": "November 30, 2026",
+    "Link": "https://www.icmr.gov.in/post/call-for-investigator-initiated-research-proposals-for-first-in-world-challenge-grants-2026-last-date-november-30-2026-17-30-hrs"
+  },
+  {
+    "Scheme": "BioEnablers-Biofoundries and Biomanufacturing Hubs",
+    "Agency": "DST",
+    "Deadline": "November 4, 2024",
+    "Link": "https://dbtindia.gov.in/sites/default/files/DBT-BIRAC%20Joint%20Call%20for%20Proposal%2016.10.2024_0.pdf"
+  },
+  {
+    "Scheme": "Synergy Grant",
+    "Agency": "European Research Counsil",
+    "Deadline": "November 6, 2024",
+    "Link": "https://euraxess.ec.europa.eu/worldwide/india/news/erc-synergy-grants-call"
+  },
+  {
+    "Scheme": "Q-Pragathi mini project scheme",
+    "Agency": "IISc",
+    "Deadline": "November 6, 2024",
+    "Link": "Flyer: https://iqti.iisc.ac.in/wp-content/uploads/2024/10/Q-Pragathi-Mini-project-scheme.pdf\nApplication link: https://docs.google.com/forms/d/e/1FAIpQLSdBB3h054n4UD-NY0PouFf_gFx-k4XHD4-l5KypzCIqEywSew/viewform"
+  },
+  {
+    "Scheme": "MAHA MedTech Mission",
+    "Agency": "ANRF",
+    "Deadline": "November 7, 2025",
+    "Link": "https://anrfonline.in/ANRF/maha_medTech"
+  },
+  {
+    "Scheme": "Joint Call for project proposals 2024 Indo Danish research and innovation cooperation in the area of Cutting edge hydrogen technologies",
+    "Agency": "DST",
+    "Deadline": "Novemer 1, 2024",
+    "Link": "https://dst.gov.in/callforproposals/joint-call-project-proposals-2024-indo-danish-research-and-innovation-cooperation"
+  },
+  {
+    "Scheme": "Minor and Major Research Projects",
+    "Agency": "ICSSR",
+    "Deadline": "Oct 31, 2024",
+    "Link": "https://www.icssr.org/call-project-proposals-under-scheme-major-minor-research-projects-2024-25"
+  },
+  {
+    "Scheme": "Indo-French Centre for Promotion of Advanced Research (CEFIPRA)",
+    "Agency": "DST",
+    "Deadline": "Oct 31, 2024",
+    "Link": "https://www.cefipra.org/dst_inria/INRIA24Docs/11th_Call_for_Proposals_DST-INRIA_Targeted_Programme.pdf and https://www.cefipra.org/dst_inria/Index.aspx"
+  },
+  {
+    "Scheme": "Shastri Scholar Travel Subsidy Grants (SSTSG) 2025–26",
+    "Agency": "SICI",
+    "Deadline": "October 12, 2025",
+    "Link": "https://www.shastriinstitute.org/SHASTRI-SCHOLAR-TRAVEL-SUBSIDY-GRANTS-SSTSG-2025%E2%80%9326?utm_source=BenchmarkEmail&utm_campaign=Updates_and_Insights_from_Shastri_Indo_Canadian_Institute_-1&utm_medium=email"
+  },
+  {
+    "Scheme": "Starting Grants",
+    "Agency": "European Research Counsil",
+    "Deadline": "October 15, 2024",
+    "Link": "https://euraxess.ec.europa.eu/worldwide/india/news/erc-starting-grants-call"
+  },
+  {
+    "Scheme": "India Sri Lanka Joint Call for Workshop Proposal",
+    "Agency": "DST and Govt of Sri Lanka",
+    "Deadline": "October 15, 2024",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2352"
+  },
+  {
+    "Scheme": "“Strategic Prioritization of Medical Technologies for the “MAHA MedTech\r\nMission\"",
+    "Agency": "ANRF",
+    "Deadline": "October 15, 2025",
+    "Link": "https://serb.gov.in/assets/pdf/Final_CFP_ANRF_MAHA_MedTechMission_15_09_2025.pdf"
+  },
+  {
+    "Scheme": "Call for Proposals for Research Projects on Family and Family Systems in India (2025-26)",
+    "Agency": "ICSSR",
+    "Deadline": "October 15, 2025",
+    "Link": "https://icssr.org/announcements/call-for-proposals-for-research-projects-on-family-and-family-systems-in-india-2025-26"
+  },
+  {
+    "Scheme": "CALL FOR PROPOSALS Microbiome and Their Implications to Human Health and Disease:  Therapeutic Potential and Translational Opportunities",
+    "Agency": "DBT",
+    "Deadline": "October 15, 2026",
+    "Link": "https://drive.google.com/file/d/1G1NFi_8hI72-VMJyZ1Bui0M9ohPpcdDE/view"
+  },
+  {
+    "Scheme": "DST-INRIA Targeted Programme",
+    "Agency": "CEFIPRA",
+    "Deadline": "October 16, 2025",
+    "Link": "https://www.cefipra.org/PgmAA.aspx?p=DI"
+  },
+  {
+    "Scheme": "ANRF Call for Proposal for Impact Centres of Excellence (ACE)",
+    "Agency": "ANRF",
+    "Deadline": "October 16, 2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/anrf-call-proposal-impact-centres-excellence-ace"
+  },
+  {
+    "Scheme": "India- European Union Cooperation for enhancing Research and Innovation Capabilities",
+    "Agency": "CSIR",
+    "Deadline": "October 17, 2025",
+    "Link": "https://www.csir.res.in/sites/default/files/2025-04/csir-eu_msca-se_call_2025_guidelines_and_announcement.pdf"
+  },
+  {
+    "Scheme": "CSIR – EU Co-Funding Partnership under the EU Framework Programme “Horizon Europe- Marie Sklodowska-Curie Actions (MSCA) Staff Exchanges - 2025”",
+    "Agency": "CSIR",
+    "Deadline": "October 17, 2025",
+    "Link": "https://icms.csir.res.in/icms/icms/login"
+  },
+  {
+    "Scheme": "India-Canada Collaborative Industrial R&D Programme",
+    "Agency": "TDB",
+    "Deadline": "October 17, 2025",
+    "Link": "https://tdb.gov.in/canada"
+  },
+  {
+    "Scheme": "The Eklavya-Ignite Fellowship is a Travel Grant",
+    "Agency": "IGNITE",
+    "Deadline": "October 20, 2026",
+    "Link": "https://ignitelsf.in/wp-content/uploads/2026/09/Eklavya-PDF.docx.docx.pdf"
+  },
+  {
+    "Scheme": "BIRAC INVITES APPLICATIONS FOR PATENT FACILIATATION UNDER BIRAC-PATH PATENTING & TECHNOLOGY TRANSFER FOR HARNESSING INNOVATIONS",
+    "Agency": "BIRAC",
+    "Deadline": "October 21, 2026",
+    "Link": "https://birac.nic.in/cfp_view.php?id=120&scheme_type=53"
+  },
+  {
+    "Scheme": "Invitation for Expression of Interest (EoI)\nFor Development and Manufacture of Multiple Strengths of CMn3O4 NP Nanodrug Formulations and Matching Placebo\nfor Clinical Trial Batches for Neonatal Hyperbilirubinemia\nand Associated Neurotoxicity or Bilirubin Encephalopathy",
+    "Agency": "ICMR",
+    "Deadline": "October 21, 2026",
+    "Link": "https://www.icmr.gov.in/post/eoi-for-development-and-manufacture-of-multiple-strengths-of-c-mn3o4-np-nanodrug-formulations-and-matching-placebo-for-clinical-trial-batches-for-neonatal-hyperbilirubinemia-and-associated-neurotoxicity-or-bilirubin-encephalopathy-last-dt-oct-21-26"
+  },
+  {
+    "Scheme": "SHASTRI CONFERENCE & LECTURE SERIES GRANT (SCLSG) 2025-26",
+    "Agency": "SICI",
+    "Deadline": "October 23, 2025",
+    "Link": "https://www.shastriinstitute.org/SCLSG-2025-26?utm_source=BenchmarkEmail&utm_campaign=Updates_and_Insights_from_Shastri_Indo_Canadian_Institute_-1&utm_medium=email"
+  },
+  {
+    "Scheme": "Shastri Academic Events Grant (SAEG)-2025-26",
+    "Agency": "SICI",
+    "Deadline": "October 23, 2025",
+    "Link": "https://www.shastriinstitute.org/Shastri-Academic-Events-Grant-SAEG-2025-26?utm_source=BenchmarkEmail&utm_campaign=Updates_and_Insights_from_Shastri_Indo_Canadian_Institute_-1&utm_medium=email"
+  },
+  {
+    "Scheme": "Funding of testing facilities, infrastructure, and institutional support for development of Standards and Regulatory framework under the National Green Hydrogen Mission",
+    "Agency": "MNRE",
+    "Deadline": "October 30, 2024",
+    "Link": "https://mnre.gov.in/notice/extension-notice-till-30th-october-2024-call-for-proposal-of-nghm-testing-scheme/"
+  },
+  {
+    "Scheme": "Saskatchewan-Shastri Conference and Lecture Grants (SK-SCLG) 2025–26",
+    "Agency": "SICI",
+    "Deadline": "October 30, 2025",
+    "Link": "https://www.shastriinstitute.org/SK-SCLG-2025%E2%80%9326?utm_source=BenchmarkEmail&utm_campaign=Updates_and_Insights_from_Shastri_Indo_Canadian_Institute_-1&utm_medium=email"
+  },
+  {
+    "Scheme": "ANRF Impact Centres of Excellence (ACE)",
+    "Agency": "ANRF",
+    "Deadline": "October 30, 2026",
+    "Link": "https://anrfonline.in/ANRF/ace_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "2nd CALL FOR PROPOSALS FOR COMPUTING TIME ON 20PF PARAM RUDRA HPC FACILITY",
+    "Agency": "CDAC",
+    "Deadline": "October 30, 2026",
+    "Link": "https://nsmindia.in/call-for-proposal-for-20-pf-rudra-facility/"
+  },
+  {
+    "Scheme": "Indo-Russian Joint Research Call for Proposals 2024",
+    "Agency": "DST",
+    "Deadline": "October 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/indo-russian-joint-research-call-proposals-2024"
+  },
+  {
+    "Scheme": "India-Austria Joint Call for proposals 2024",
+    "Agency": "DST & Austrian counterpart",
+    "Deadline": "October 31, 2024",
+    "Link": "https://dst.gov.in/callforproposals/india-austria-joint-call-proposals-2024"
+  },
+  {
+    "Scheme": "MathWorks Call for Research Proposals - Advancing technological research with MATLAB and Simulink",
+    "Agency": "MathWorks",
+    "Deadline": "October 31, 2025",
+    "Link": "https://in.mathworks.com/academia/research/call-for-research-proposals.html"
+  },
+  {
+    "Scheme": "Mission for Advancement in High-Impact Areas-Strategic Prioritization of Medical Technologies (MAHA-MedTech Mission) (in collaboration with Indian Council of Medical Research and Gates Foundation)",
+    "Agency": "ANRF",
+    "Deadline": "October 31, 2025",
+    "Link": "https://anrfonline.in/ANRF/HomePage"
+  },
+  {
+    "Scheme": "Seeking Research Project Proposals for 'CSIR Sponsored Research Scheme'",
+    "Agency": "CSIR",
+    "Deadline": "October 31, 2025",
+    "Link": "https://csirhrdg.res.in/SiteContent/ManagedContent/ATContent/Seeking_Research_Project_Proposals_for_CSIR_Sponsored_Research_Scheme_20251001162548315.pdf"
+  },
+  {
+    "Scheme": "BIRAC ANNOUNCES CALL FOR PROPOSAL UNDER EYUVA SCHEME FOR BIRAC’S E-YUVA & INNOVATION FELLOWS",
+    "Agency": "BIRAC",
+    "Deadline": "October 31, 2026",
+    "Link": "https://birac.nic.in/cfp_view.php?id=119&scheme_type=41"
+  },
+  {
+    "Scheme": "DUO – CIMEA / Italy Fellowship Programme 2025–26",
+    "Agency": "CSIR",
+    "Deadline": "October 31, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/duo-cimea-italy-fellowship-programme-2025-26-last-date"
+  },
+  {
+    "Scheme": "Call for proposals under- ICMR-Intramural Research Program - 2026",
+    "Agency": "ICMR",
+    "Deadline": "October 31, 2026",
+    "Link": "https://www.icmr.gov.in/post/call-for-proposals-under-icmr-intramural-research-program-2026-last-date-of-submission-extended-october-31-2026-till-17-00-hrs"
+  },
+  {
+    "Scheme": "Call for proposals on T Cell based Vaccines and Biologics in Infectious diseases, Cancer and Autoimmune diseases",
+    "Agency": "DBT",
+    "Deadline": "October 6, 2026",
+    "Link": "https://drive.google.com/file/d/1VzK7066VzHCLR6mDoeGYA16zFxGckPG7/view"
+  },
+  {
+    "Scheme": "CALL FOR APPLICATIONS UNDER BIOTECHNOLOGY CAREER ADVANCEMENT AND RE-ORIENTATION (BioCARe)\nPROGRAMME FOR WOMEN",
+    "Agency": "DBT",
+    "Deadline": "October 8, 2026",
+    "Link": "https://drive.google.com/file/d/1AUhrhnzeLKPP4zYFEZkgudV_o0ZxIY2u/view"
+  },
+  {
+    "Scheme": "Clean Energy Transition Partnership (CET Partnership) Joint Call 2025 on Carbon Capture, Utilisation and Storage (CCUS) and Industrial Decarbonisation",
+    "Agency": "DST",
+    "Deadline": "October 9, 2025",
+    "Link": "https://dst.gov.in/callforproposals/clean-energy-transition-partnership-cet-partnership-joint-call-2025-carbon-capture  \nhttps://dst.gov.in/sites/default/files/CETP%20Joint%20call%202025%20for%20pre-proposal%20submission.pdf"
+  },
+  {
+    "Scheme": "CSIR-DAAD Call for Proposals for the Bilateral Exchanges of Scientists/Academics",
+    "Agency": "CSIR",
+    "Deadline": "October 9, 2026",
+    "Link": "https://www.indiascienceandtechnology.gov.in/announcementsopportunity/csir-daad-call-proposals-bilateral-exchanges-scientistsacademics"
+  },
+  {
+    "Scheme": "CSIR-DAAD - Call for Proposals for the Bilateral Exchanges of Scientists/Academics - 2026",
+    "Agency": "CSIR",
+    "Deadline": "Sep 10,2026",
+    "Link": "https://drive.google.com/file/d/1q_TyVDBRwHKAjhdIiDIoUSK0jzzCEYnG/view"
+  },
+  {
+    "Scheme": "CAG-ICSSR Research Article Competition",
+    "Agency": "ICSSR",
+    "Deadline": "Sep 15,2026",
+    "Link": "https://icssr.org/applications-cag-icssr-research-article-competition"
+  },
+  {
+    "Scheme": "Call For Proposals on India-EU TTC Call for RECYCLING OF EV BATTERIES",
+    "Agency": "CSIR",
+    "Deadline": "Sept 15, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposals-india-eu-ttc-call-recycling-ev-batteries-last"
+  },
+  {
+    "Scheme": "India-EU TTC Call for Recycling of EV Batteries",
+    "Agency": "MHI",
+    "Deadline": "Sept 15, 2026",
+    "Link": "https://heavyindustries.gov.in/en/india-eu-ttc"
+  },
+  {
+    "Scheme": "Call For Proposals on Organization for Prohibition of Chemical Weapons (OPCW)",
+    "Agency": "CSIR",
+    "Deadline": "Sept 15, 2026",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposals-organization-prohibition-chemical-weapons-opcw"
+  },
+  {
+    "Scheme": "Call For Applications under BIOTECHNOLOGY CAREER ADVANCEMENT AND RE-ORIENTATION (BioCARe) PROGRAMME FOR WOMEN RESEARCHERS for 2026-27",
+    "Agency": "DBT",
+    "Deadline": "Sept 23, 2026",
+    "Link": "https://dbt.gov.in/storage/media/Q8L31YFSQ675iHlardBO8bAH7Imv09ms54ftI3wV.pdf"
+  },
+  {
+    "Scheme": "Call Open for submission of proposals under Collaborative Scientific Research Programme (CSRP) (Project/ seminar), Industry-Academia Research & Development Programme (IARDP) (Project/ seminar) & Indo-French Emerging Project Partnerships Programme",
+    "Agency": "CEFIPRA",
+    "Deadline": "Sept 31,2026",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/"
+  },
+  {
+    "Scheme": "Water Advanced Research and Innovation (WARI) Fellowship Program",
+    "Agency": "IUSSTF",
+    "Deadline": "September 1, 2024",
+    "Link": "https://iusstf.org/advanced-research-and-innovation-wari-fellowship"
+  },
+  {
+    "Scheme": "Indo-Sweden call on Technology Feasibility under Industry Transition Partnership Platform for Decarbonisation of Steel and Cement Sectors",
+    "Agency": "DST",
+    "Deadline": "September 1, 2025",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2370"
+  },
+  {
+    "Scheme": "ICMR Call for Proposals on Centre for Advanced Research (CAR) Under the Extramural Research Program, ICMR - 2025",
+    "Agency": "CSIR",
+    "Deadline": "September 1, 2025",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposal-icmr-last-date-01092025"
+  },
+  {
+    "Scheme": "Call for proposals under Prime Minister Professorship for catalysing world class research and innovation in emerging institutions",
+    "Agency": "ANRF",
+    "Deadline": "September 1, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/PMProfessorship_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "CSIR-DAAD - Call for Proposals for the Bilateral Exchanges of Scientists/Academics - 2025",
+    "Agency": "CSIR-DAAD",
+    "Deadline": "September 10, 2025",
+    "Link": "https://www.csir.res.in/sites/default/files/2025-07/csir-daad_2025_0.pdf / https://icms.csir.res.in/icms/icms/login"
+  },
+  {
+    "Scheme": "Call Open for submission of proposals under Collaborative Scientific Research Programme (CSRP) (Project/ seminar)",
+    "Agency": "CEFIPRA",
+    "Deadline": "September 10, 2025",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/"
+  },
+  {
+    "Scheme": "Industry-Academia Research & Development Programme (IARDP) (Project/ seminar)",
+    "Agency": "CEFIPRA",
+    "Deadline": "September 10, 2025",
+    "Link": "https://www.cefipraonline.in/CEFIPRA/"
+  },
+  {
+    "Scheme": "Radcliffe Fellowship 2026-2027 [Project Duration: 9 months (September 2026–May 2027]",
+    "Agency": "CSIR",
+    "Deadline": "September 11, 2025",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/radcliffe-fellowship-2026-2027-project-duration-9-months"
+  },
+  {
+    "Scheme": "United Nations - The Nippon Foundation Fellowship Programme on Ocean Affairs and the Law of the Sea",
+    "Agency": "CSIR",
+    "Deadline": "September 14, 2025",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/united-nations-nippon-foundation-fellowship-programme-ocean"
+  },
+  {
+    "Scheme": "ICSSR Call for Collaborative Empirical Research Proposals on Jal Jeevan Mission (JJM)",
+    "Agency": "ICSSR",
+    "Deadline": "September 17, 2024",
+    "Link": "https://icssr.org/call-jal-jeevan-mission"
+  },
+  {
+    "Scheme": "Call for proposal in Urban Climate Research and Extreme Events",
+    "Agency": "DST",
+    "Deadline": "September 19, 2024",
+    "Link": "https://dst.gov.in/callforproposals/call-proposal-urban-climate-research-and-extreme-events"
+  },
+  {
+    "Scheme": "EU-India Coordinated Call on Waste to Renewable Hydrogen",
+    "Agency": "MNRE",
+    "Deadline": "September 2, 2025",
+    "Link": "https://research.mnre.gov.in/home"
+  },
+  {
+    "Scheme": "Call for Data Contribution: Understanding Gestational Weight Gain and Maternal-Newborn Outcomes in India",
+    "Agency": "ICMR",
+    "Deadline": "September 20, 2025",
+    "Link": "https://www.icmr.gov.in/post/call-for-data-contribution-understanding-gestational-weight-gain-and-maternal-newborn-outcomes-in-india-last-date-september-20-2025-5-00-pm"
+  },
+  {
+    "Scheme": "Expression of Interest (EoI) for Batch Manufacturing of Medical Devices & Diagnostics for Clinical Investigation",
+    "Agency": "ICMR",
+    "Deadline": "September 21, 2025",
+    "Link": "https://www.icmr.gov.in/icmrobject/uploads/Call/1756710235_eoi_medtech_icmr_uploaded.pdf"
+  },
+  {
+    "Scheme": "Accelerating Oncology Innovation: Launch of the IndiaAI–NCG Cancer AI & Technology Challenge (CATCH)",
+    "Agency": "IndiaAI",
+    "Deadline": "September 22, 2025",
+    "Link": "https://indiaai.gov.in/article/accelerating-oncology-innovation-launch-of-the-indiaai-ncg-cancer-ai-technology-challenge-catch"
+  },
+  {
+    "Scheme": "EU-India Cooperation on Cumulative Impacts of Marine Pollution on Marine Organisms and Ecosystem",
+    "Agency": "MoES",
+    "Deadline": "September 23, 2025",
+    "Link": "https://www.moes.gov.in/sites/default/files/2025-05/Guidelines_Call_for_proposal.pdf"
+  },
+  {
+    "Scheme": "Call for Research Proposals under India-EU co-operation on Cumulative Impacts of Marine Pollution on Marine Organisms and Ecosystems (HORIZON-CL6-2025-01-ZEROPOLLUTION-05)",
+    "Agency": "CSIR",
+    "Deadline": "September 23, 2025",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-research-proposals-under-india-eu-co-operation"
+  },
+  {
+    "Scheme": "Indo-French Postdoctoral Research Programme for Women in Science (PROWIS-I)",
+    "Agency": "CEFIPRA",
+    "Deadline": "September 23, 2025",
+    "Link": "https://www.cefipra.org/Docs/PROWIS-I-25.pdf"
+  },
+  {
+    "Scheme": "Indo-French Visiting/Mobility Programme for Women in Science (PROWIS-II)",
+    "Agency": "CEFIPRA",
+    "Deadline": "September 23, 2025",
+    "Link": "https://www.cefipra.org/Docs/PROWIS-II-25.pdf"
+  },
+  {
+    "Scheme": "Call for Research Proposals under India-EU co-operation on Cumulative Impacts of Marine Pollution on Marine Organisms and Ecosystems (HORIZON-CL6-2025-01-ZEROPOLLUTION-05)",
+    "Agency": "MoE",
+    "Deadline": "September 23, 2025",
+    "Link": "https://www.moes.gov.in/sites/default/files/2025-05/Guidelines_Call_for_proposal.pdf"
+  },
+  {
+    "Scheme": "India UK Joint Call for proposal for telecommunication Research (DST-EPSRC)",
+    "Agency": "DST",
+    "Deadline": "September 24, 2024",
+    "Link": "https://dst.gov.in/callforproposals/india-uk-joint-call-proposal-telecommunication-research-dst-epsrc"
+  },
+  {
+    "Scheme": "The Horizon Europe EU Space Research Call 2025",
+    "Agency": "EURAXESS",
+    "Deadline": "September 25, 2025",
+    "Link": "https://euraxess.ec.europa.eu/worldwide/india/news/horizon-europe-eu-space-research-call-2025-open-submission"
+  },
+  {
+    "Scheme": "Expansion of the ICMR Indian Clinical Trial and Education Network (INTENT)",
+    "Agency": "ICMR",
+    "Deadline": "September 25, 2025",
+    "Link": "https://www.icmr.gov.in/post/expression-of-interest-eoi-on-expansion-of-the-icmr-indian-clinical-trial-and-education-network-intent-last-date-september-25-2025"
+  },
+  {
+    "Scheme": "India EU Joint Call for Proposal",
+    "Agency": "DST",
+    "Deadline": "September 27, 2024",
+    "Link": "https://dst.gov.in/callforproposals/india-eu-joint-call-proposal-0"
+  },
+  {
+    "Scheme": "Australia-India Strategic and Technology Policy Initiative Grant Round 1",
+    "Agency": "Department of Foreign Affairs and Trade (Govt of Australia)",
+    "Deadline": "September 29, 2024",
+    "Link": "https://www.grants.gov.au/Go/Show?GoUuid=93457ab5-1691-4222-b558-5778b8ac0174"
+  },
+  {
+    "Scheme": "DST- JSPS Indo Japan Call 2024",
+    "Agency": "DST",
+    "Deadline": "September 3, 2024",
+    "Link": "https://dst.gov.in/callforproposals/dst-jsps-indo-japan-call-2024"
+  },
+  {
+    "Scheme": "INDIA-JAPAN Cooperative Science Programme (IJCSP) Call for Proposals-2025",
+    "Agency": "DST",
+    "Deadline": "September 3, 2025",
+    "Link": "https://dst.gov.in/callforproposals/india-japan-cooperative-science-programme-ijcsp-call-proposals-2025"
+  },
+  {
+    "Scheme": "JSPS Bilateral Research Projects/Seminars",
+    "Agency": "DST",
+    "Deadline": "September 3, 2025",
+    "Link": "https://www.jsps.go.jp/file/storage/e-bilat/call/1_FY2026_Bilateral_Call_for_proposal_ver1_e.pdf"
+  },
+  {
+    "Scheme": "DST- JSPS call for proposal 2026 under the Indo-Japan Cooperative Science Programme (IJCSP)",
+    "Agency": "DST",
+    "Deadline": "September 3, 2026",
+    "Link": "https://dst.gov.in/callforproposals/dst-jsps-call-proposal-2026-under-indo-japan-cooperative-science-programme-ijcsp"
+  },
+  {
+    "Scheme": "Call from Ministry of Petroleum and Natural Gas",
+    "Agency": "Center for High Technology",
+    "Deadline": "September 30, 2024",
+    "Link": "https://www.cht.gov.in/procedure-inviting-new-proposals"
+  },
+  {
+    "Scheme": "Call for Proposals on Advanced Materials",
+    "Agency": "DST",
+    "Deadline": "September 30, 2024",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2351"
+  },
+  {
+    "Scheme": "Call for applications for participation in the 74th Meeting of Nobel Laureates at Lindau, Germany",
+    "Agency": "DST",
+    "Deadline": "September 30, 2024",
+    "Link": "https://dst.gov.in/callforproposals/call-applications-participation-74th-meeting-nobel-laureates-lindau-germany"
+  },
+  {
+    "Scheme": "Call for Investigator-Initiated Research Proposals for First in World Challenge Grants (2025)",
+    "Agency": "ICMR",
+    "Deadline": "September 30, 2025",
+    "Link": "https://www.icmr.gov.in/post/call-for-investigator-initiated-research-proposals-for-first-in-world-challenge-grants-2025-last-date-september-30-2025"
+  },
+  {
+    "Scheme": "Call for proposals for GIAN phase V",
+    "Agency": "GIAN",
+    "Deadline": "September 30, 2025",
+    "Link": "https://gian.iith.ac.in/ and\nhttps://gian.iith.ac.in/login"
+  },
+  {
+    "Scheme": "Empowering Indigenous technologies for Sustainable samiconductor supply chain",
+    "Agency": "TDB",
+    "Deadline": "September 30, 2025",
+    "Link": "https://tdb.gov.in/call-for-proposal"
+  },
+  {
+    "Scheme": "Call for Research Proposals under the Grant-in-Aid (GIA) Scheme for Inter-Sectoral Convergence & Coordination for Promotion and Guidance on Health Research",
+    "Agency": "CSIR",
+    "Deadline": "September 30, 2025",
+    "Link": "https://www.csir.res.in/en/news-calls-and-events/call-research-proposals-under-grant-aid-gia-scheme-inter-sectoral-convergence"
+  },
+  {
+    "Scheme": "Call For Investigator-initiated Research Proposals For First In World Challenge Grants (2025",
+    "Agency": "CSIR",
+    "Deadline": "September 30, 2025",
+    "Link": "https://www.csir.res.in/en/news-calls-and-events/call-investigator-initiated-research-proposals-first-world-challenge-grants"
+  },
+  {
+    "Scheme": "Your startup’s launchpad to markets, mentors & unicorn status.",
+    "Agency": "ACSEL",
+    "Deadline": "September 30, 2025",
+    "Link": "https://acsel.in/avinya/"
+  },
+  {
+    "Scheme": "European Union (EU)- India Trade and Tech Council (TTC) Call for Waste to Hydrogen",
+    "Agency": "MNRE",
+    "Deadline": "September 5, 2025",
+    "Link": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2025/05/202505231525743835.pdf"
+  },
+  {
+    "Scheme": "Convergence Research Centres of Excellence (CoE): Bridging Social Sciences, Humanities, Science & Technology",
+    "Agency": "ANRF",
+    "Deadline": "September 9, 2025",
+    "Link": "https://www.anrfonline.in/ANRF/coe_anrf?HomePage=New"
+  },
+  {
+    "Scheme": "Financial Assistance to Professional Bodies and Seminar/Symposia",
+    "Agency": "ANRF",
+    "Deadline": "Rolling",
+    "Link": "https://anrfonline.in/ANRF/seminar_symposia"
+  },
+  {
+    "Scheme": "Scientific Exchange Grants  to facilitate collaborations and enhance research capabilities in  Life Sciences",
+    "Agency": "EMBO",
+    "Deadline": "Rolling",
+    "Link": "https://www.embo.org/funding/fellowships-grants-and-career-support/scientific-exchange-grants/benefits/"
+  },
+  {
+    "Scheme": "Visiting professorship",
+    "Agency": "NBHM",
+    "Deadline": "Rolling",
+    "Link": "https://nbhm.dae.gov.in/visitingprof.html"
+  },
+  {
+    "Scheme": "Research projects",
+    "Agency": "NBHM",
+    "Deadline": "Rolling",
+    "Link": "https://nbhm.dae.gov.in/research.html"
+  },
+  {
+    "Scheme": "Symposiums and Conferences",
+    "Agency": "BRNS",
+    "Deadline": "Rolling",
+    "Link": "https://brns.res.in/brns_sym.php"
+  },
+  {
+    "Scheme": "Small Immediate Need Grants (SING)",
+    "Agency": "IGSTC",
+    "Deadline": "Rolling",
+    "Link": "https://www.igstc.org/home/sing"
+  },
+  {
+    "Scheme": "Indo-German Funding Opportunity for Joint Research Projects in the field of Social Science Research",
+    "Agency": "ICSSR",
+    "Deadline": "Rolling",
+    "Link": "https://icssr.org/indo-german-funding-opportunity-joint-research-projects"
+  },
+  {
+    "Scheme": "SMALL IMMEDIATE NEED GRANTS",
+    "Agency": "IGSTC",
+    "Deadline": "Rolling",
+    "Link": "https://www.igstc.org/home/sing"
+  },
+  {
+    "Scheme": "DST DFG joint call on International Research Training Groups (IRTG)",
+    "Agency": "DST",
+    "Deadline": "Rolling",
+    "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2232"
+  },
+  {
+    "Scheme": "Call for proposal from Ministry of Steel",
+    "Agency": "CSIR",
+    "Deadline": "Rolling",
+    "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposal-ministry-steel"
   }
 ]
