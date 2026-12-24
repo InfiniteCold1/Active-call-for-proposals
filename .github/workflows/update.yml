@@ -24,6 +24,18 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Python dependencies
+        run: pip install playwright
+
+      - name: Install system dependencies for Chromium
+        run: python -m playwright install-deps chromium
+        timeout-minutes: 5
+        continue-on-error: true
+
+      - name: Install Chromium browser
+        run: python -m playwright install chromium
+        timeout-minutes: 5
+
       - name: Run merge script
         run: python merge_calls.py
 
