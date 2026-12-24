@@ -25,7 +25,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install Python dependencies
-        run: pip install playwright
+        run: |
+          pip install --upgrade pip
+          pip install playwright python-dateutil
 
       - name: Install system dependencies for Chromium
         run: python -m playwright install-deps chromium
@@ -42,5 +44,5 @@ jobs:
       - name: Auto-commit calls.json
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Update calls.json"
+          commit_message: "Update calls.json $(date -u +%F)"
           file_pattern: calls.json
