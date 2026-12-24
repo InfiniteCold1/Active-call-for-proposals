@@ -2,7 +2,7 @@ name: Update funding calls
 
 on:
   schedule:
-    - cron: "30 0 */3 * *"   # Every 3 days at 06:00 IST
+    - cron: "30 0 */3 * *"
   workflow_dispatch:
   push:
     paths:
@@ -23,6 +23,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
+      - name: Install Playwright
+        run: |
+          pip install --upgrade pip
+          pip install playwright
+        continue-on-error: true
+
+      - name: Install Chromium for Playwright
+        run: python -m playwright install --with-deps chromium
+        timeout-minutes: 10
+        continue-on-error: true
 
       - name: Run merge script
         run: python merge_calls.py
