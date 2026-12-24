@@ -2,7 +2,7 @@ name: Update funding calls
 
 on:
   schedule:
-    - cron: "30 0 */3 * *"   # Every 3 days at 06:00 IST
+    - cron: "30 0 */3 * *"
   workflow_dispatch:
   push:
     paths:
