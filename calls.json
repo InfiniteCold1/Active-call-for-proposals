@@ -6,7 +6,7 @@
     "Link": "https://www.igstc.org/home/extension_grant"
   },
   {
-    "Scheme": "ANRF Impact Centres of Excellence (ACE",
+    "Scheme": "ANRF Impact Centres of Excellence (ACE)",
     "Agency": "ANRF",
     "Deadline": "Rolling",
     "Link": "https://anrfonline.in/ANRF/ace_anrf"
@@ -18,7 +18,7 @@
     "Link": "https://www.csir.res.in/en/News/Call-for-proposals/Announcements/call-proposal-ministry-steel"
   },
   {
-    "Scheme": "DST DFG joint call on International Research Training Groups (IRTG",
+    "Scheme": "DST DFG joint call on International Research Training Groups (IRTG)",
     "Agency": "DST",
     "Deadline": "Rolling",
     "Link": "https://onlinedst.gov.in/Projectproposalformat.aspx?Id=2232"
@@ -36,10 +36,10 @@
     "Link": "https://icssr.org/indo-german-funding-opportunity-joint-research-projects"
   },
   {
-    "Scheme": "International Travel Scheme (ITS",
+    "Scheme": "International Travel Scheme (ITS)",
     "Agency": "ANRF",
     "Deadline": "Rolling",
-    "Link": "https://anrfonline.in/ANRF/its#:~:text=International%20Travel%20Support%20(ITS"
+    "Link": "https://anrfonline.in/ANRF/its#:~:text=International%20Travel%20Support%20(ITS)%20Scheme,workshop%20etc.)%20held%20abroad."
   },
   {
     "Scheme": "Open call for Indo-German Bilateral Workshops",
@@ -61,6 +61,12 @@
   },
   {
     "Scheme": "SMALL IMMEDIATE NEED GRANTS",
+    "Agency": "IGSTC",
+    "Deadline": "Rolling",
+    "Link": "https://www.igstc.org/home/sing"
+  },
+  {
+    "Scheme": "Small Immediate Need Grants (SING)",
     "Agency": "IGSTC",
     "Deadline": "Rolling",
     "Link": "https://www.igstc.org/home/sing"
