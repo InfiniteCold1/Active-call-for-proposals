@@ -7,8 +7,6 @@ import urllib.request
 from datetime import date, datetime
 from urllib.parse import urljoin
 
-from dateutil import parser as date_parser
-
 try:
     from playwright.async_api import async_playwright
 except Exception:
@@ -18,14 +16,21 @@ DHARWAD_JSON = "https://opensheet.elk.sh/1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_A
 DHARWAD_CSV = "https://docs.google.com/spreadsheets/d/1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM/gviz/tq?tqx=out:csv&sheet=Sheet1"
 BITMESRA_URL = "https://bitmesra.ac.in/Other-Department-Pages/content/1/202/698"
 BITMESRA_BASE = "https://bitmesra.ac.in"
+BITMESRA_JINA = "https://r.jina.ai/" + BITMESRA_URL
 OUT = "calls.json"
 
 UA = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/120.0.0.0 Safari/537.36"
+    )
 }
 
-ROLLING_RE = re.compile(
-    r"(rolling|throughout|year[- ]round|always open|ongoing|continuous|not specified|open anytime|months? prior|phase[- ]?1|no deadline|anytime)",
+NON_FIXED_RE = re.compile(
+    r"(rolling|throughout|year[- ]round|always open|ongoing|"
+    r"continuous|not specified|open anytime|months? prior|phase[- ]?1|"
+    r"no deadline|anytime)",
     re.I,
 )
 CLOSED_RE = re.compile(r"\b(expired|closed|inactive|link expired)\b", re.I)
@@ -94,16 +99,17 @@ def normalize_agency(agency):
     m = re.search(r"\(([A-Z][A-Z0-9&./-]{1,10})\)", s)
     if m:
         return m.group(1)
-    return s[:70] if s else "—"
+    return s[:60] if s else "—"
 
 
 def is_agency_like(text):
     t = clean(text)
     low = t.lower()
-    if not t or len(low) > 95:
+    if not t or len(low) > 90:
         return False
-    if any(low == k or low.startswith(k + " ") for k, _ in AGENCIES if len(k) <= 8):
-        return True
+    for k, _ in AGENCIES:
+        if low == k or low.startswith(k + " ") or low.startswith(k + "("):
+            return True
     if any(w in low for w in ["department of", "council of", "ministry of", "national science foundation", "asian development bank"]):
         return True
     return False
@@ -126,14 +132,14 @@ def extract_urls(text):
 
 def parse_date(raw):
     s = clean(raw)
-    if not s or ROLLING_RE.search(s) or CLOSED_RE.search(s):
+    if not s or NON_FIXED_RE.search(s) or CLOSED_RE.search(s):
         return None
 
     s = re.sub(r"^(deadline|last date|closing date|due date|closing|apply by)\s*[:\-]?\s*", "", s, flags=re.I).strip()
     s = re.sub(r"(\d{1,2})(st|nd|rd|th)\b", r"\1", s, flags=re.I)
     s = re.sub(r"(\d{1,2})-([A-Za-z]{3,9})-(\d{4})", r"\1 \2 \3", s)
 
-    # Google Sheets Date(YYYY,M,D) - month is 0-based
+    # Google Sheets Date(YYYY, M, D) — month is 0-based
     m = re.search(r"Date\((\d{4}),(\d{1,2}),(\d{1,2})\)", s)
     if m:
         try:
@@ -160,17 +166,31 @@ def parse_date(raw):
         except Exception:
             pass
 
-    for dayfirst in (True, False):
-        try:
-            dt = date_parser.parse(s, dayfirst=dayfirst, fuzzy=True).date()
-            if 2025 <= dt.year <= 2040:
-                return dt.isoformat()
-        except Exception:
-            pass
+    # 30 Dec 2026 / 30th December 2026
+    m = re.search(r"(\d{1,2})\s+([A-Za-z]{3,9}),?\s+(\d{4})", s)
+    if m:
+        for fmt in ("%d %b %Y", "%d %B %Y"):
+            try:
+                return datetime.strptime(f"{m.group(1)} {m.group(2)[:3]} {m.group(3)}", fmt).date().isoformat()
+            except Exception:
+                pass
+
+    # Dec 30, 2026
+    m = re.search(r"([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})", s)
+    if m:
+        for fmt in ("%b %d %Y", "%B %d %Y"):
+            try:
+                return datetime.strptime(f"{m.group(1)[:3]} {m.group(2)} {m.group(3)}", fmt).date().isoformat()
+            except Exception:
+                pass
+
     return None
 
 
-def is_active(iso):
+def is_active_future(iso):
+    """Only return True if the date is today or in the future."""
+    if not iso:
+        return False
     try:
         return date.fromisoformat(iso) >= date.today()
     except Exception:
@@ -201,50 +221,38 @@ def fetch_dharwad():
         d = {clean(k).lower(): clean(v) for k, v in r.items()}
         scheme = d.get("scheme") or d.get("title") or ""
         agency = normalize_agency(d.get("agnecy") or d.get("agency") or "")
-        iso = parse_date(d.get("deadline") or "")
-        urls = extract_urls(d.get("link") or d.get("url") or "")
-        link = urls[0] if urls else ""
-        if scheme and iso and is_active(iso):
-            out.append({"Scheme": scheme, "Agency": agency, "Deadline": iso, "Link": link})
+        raw_dl = d.get("deadline") or ""
+        link = extract_urls(d.get("link") or d.get("url") or "")
 
-    print(f"Dharwad active: {len(out)}")
+        iso = parse_date(raw_dl)
+        if scheme and iso and is_active_future(iso):
+            out.append({
+                "Scheme": scheme,
+                "Agency": agency or "—",
+                "Deadline": iso,
+                "Link": link[0] if link else "",
+            })
+
+    print(f"Dharwad active future calls: {len(out)}")
     return out
 
 
 # ---------------- BIT Mesra ----------------
 
-def parse_bitmesra_table(rows):
+def parse_bitmesra_rows(rows):
     """
-    rows = list of list of dicts: {"text": str, "urls": [str]}
+    rows: list of list of {"text": str, "urls": [str]}
+    Uses content-based heuristics so column headers never confuse it.
     """
-    if len(rows) < 2:
+    if not rows or len(rows) < 2:
         return []
 
-    # find header row
     header_idx = 0
     for i, row in enumerate(rows[:6]):
         joined = " ".join(clean(c.get("text", "")).lower() for c in row)
         if sum(1 for kw in ["agency", "deadline", "date", "scheme", "title", "link", "call", "proposal"] if kw in joined) >= 2:
             header_idx = i
             break
-
-    headers = [clean(c.get("text", "")).lower() for c in rows[header_idx]]
-
-    def find_col(include, exclude=()):
-        for i, h in enumerate(headers):
-            if any(ex in h for ex in exclude):
-                continue
-            if any(k in h for k in include):
-                return i
-        return None
-
-    a_col = find_col(["agency", "sponsor", "funder", "department", "ministry", "organization", "organisation"])
-    d_col = find_col(["last date", "deadline", "closing", "due", "date"])
-    s_col = find_col(
-        ["scheme", "title", "proposal", "call", "research", "programme", "program", "subject", "topic"],
-        exclude=["agency", "sponsor", "funder", "department", "ministry", "organization", "organisation", "date", "deadline", "last", "closing", "link", "url", "apply"]
-    )
-    l_col = find_col(["link", "url", "apply", "details", "notification", "view", "download", "pdf", "document", "click", "form"])
 
     out = []
     for row in rows[header_idx + 1:]:
@@ -255,63 +263,55 @@ def parse_bitmesra_table(rows):
         if CLOSED_RE.search(joined):
             continue
 
-        # Deadline
+        # 1) Find date in row
         iso = None
-        if d_col is not None and d_col < len(cells):
-            iso = parse_date(cells[d_col])
-        if not iso:
-            for c in cells:
-                iso = parse_date(c)
-                if iso:
-                    break
-        if not iso or not is_active(iso):
+        date_cell = ""
+        for c in cells:
+            iso = parse_date(c)
+            if iso:
+                date_cell = c
+                break
+        if not iso or not is_active_future(iso):
+            continue  # skip expired or rolling
+
+        # 2) Find agency
+        agency = ""
+        for c in cells:
+            if c and c != date_cell and is_agency_like(c):
+                agency = c
+                break
+
+        # 3) Find scheme title: longest descriptive text that is NOT date, agency, or URL
+        candidates = []
+        for c in cells:
+            if not c or c == date_cell or c == agency:
+                continue
+            if parse_date(c) or is_agency_like(c):
+                continue
+            low = c.lower()
+            if low in {"active", "expired", "view", "download", "click here", "apply", "link", "details", "pdf"}:
+                continue
+            if re.fullmatch(r"https?://\S+", c):
+                continue
+            if len(c) < 8:
+                continue
+            candidates.append((len(c), c))
+
+        if not candidates:
             continue
+        candidates.sort(reverse=True)
+        scheme = candidates[0][1]
 
-        # Agency
-        agency = cells[a_col] if a_col is not None and a_col < len(cells) else ""
-        if not agency or not is_agency_like(agency):
-            for c in cells:
-                if c and c != cells[d_col if d_col is not None and d_col < len(cells) else -1]:
-                    if is_agency_like(c):
-                        agency = c
-                        break
+        # Clean scheme trailing words
+        scheme = re.sub(r"\s*(Active|Expired|Apply Now|View Official|Apply Online)\s*$", "", scheme, flags=re.I).strip(" -|.")
 
-        # Scheme (must NOT be just agency)
-        scheme = cells[s_col] if s_col is not None and s_col < len(cells) else ""
-        if not scheme or is_agency_like(scheme) or norm(scheme) == norm(agency):
-            candidates = []
-            skip = {a_col, d_col, l_col}
-            for idx, c in enumerate(cells):
-                if idx in skip:
-                    continue
-                if not c or len(c) < 15:
-                    continue
-                if parse_date(c) or is_agency_like(c):
-                    continue
-                if c.lower() in {"active", "expired", "view", "download", "click here", "apply", "link"}:
-                    continue
-                candidates.append((len(c), c))
-            if candidates:
-                candidates.sort(reverse=True)
-                scheme = candidates[0][1]
-
-        if not scheme or is_agency_like(scheme):
-            continue
-
-        scheme = re.sub(r"\s*(Active|Expired|Apply Now)\s*$", "", scheme, flags=re.I).strip(" -|.")
-
-        # Link
+        # 4) Find link in row
         link = ""
-        if l_col is not None and l_col < len(row):
-            urls = row[l_col].get("urls") or []
+        for cobj in row:
+            urls = cobj.get("urls") or []
             if urls:
                 link = urls[0]
-        if not link:
-            for cobj in row:
-                urls = cobj.get("urls") or []
-                if urls:
-                    link = urls[0]
-                    break
+                break
         if not link:
             urls = extract_urls(joined)
             if urls:
@@ -324,7 +324,7 @@ def parse_bitmesra_table(rows):
             "Link": link,
         })
 
-    print(f"BIT Mesra active: {len(out)}")
+    print(f"BIT Mesra active future calls: {len(out)}")
     return out
 
 
@@ -362,13 +362,7 @@ async def fetch_bitmesra_playwright():
                       }
                     });
                     const html = td.innerHTML || '';
-                    (html.match(/href=["']([^"']+)["']/gi) || []).forEach(s => {
-                      let h = s.replace(/^href=["']|["']$/gi, '').trim();
-                      if (h && !h.startsWith('javascript:') && !h.startsWith('#')) {
-                        if (h.startsWith('/')) h = 'https://bitmesra.ac.in' + h;
-                        urls.add(h);
-                      }
-                    });
+                    (html.match(/https?:\\/\\/[^\\s<>"'()]+/g) || []).forEach(u => urls.add(u));
                     return Array.from(urls).filter(u => u.startsWith('http'));
                   }
                   return Array.from(document.querySelectorAll('table')).map(t =>
@@ -385,17 +379,17 @@ async def fetch_bitmesra_playwright():
 
             all_calls = []
             for t in tables:
-                all_calls.extend(parse_bitmesra_table(t))
+                all_calls.extend(parse_bitmesra_rows(t))
             if all_calls:
                 return all_calls
     except Exception as e:
-        print("Playwright BIT Mesra failed:", e)
+        print("Playwright failed:", e)
     return []
 
 
 def fetch_bitmesra_jina():
     try:
-        text = get("https://r.jina.ai/" + BITMESRA_URL, timeout=60)
+        text = get(BITMESRA_JINA, timeout=60)
     except Exception as e:
         print("Jina failed:", e)
         return []
@@ -403,7 +397,6 @@ def fetch_bitmesra_jina():
     lines = text.splitlines()
     out = []
 
-    # Markdown tables
     i = 0
     while i < len(lines) - 1:
         if "|" in lines[i] and re.match(r"^\s*\|?\s*:?-{2,}", lines[i + 1]):
@@ -411,7 +404,7 @@ def fetch_bitmesra_jina():
                 return [clean(c) for c in line.strip().strip("|").split("|")]
 
             header = split_row(lines[i])
-            rows_cells = [[{"text": h, "urls": extract_urls(h)} for h in header]]
+            table_cells = [[{"text": h, "urls": extract_urls(h)} for h in header]]
             j = i + 2
             while j < len(lines) and "|" in lines[j] and lines[j].strip():
                 if re.match(r"^\s*\|?\s*:?-{2,}", lines[j]):
@@ -425,16 +418,16 @@ def fetch_bitmesra_jina():
                 for c in cells:
                     u = extract_urls(c) or row_urls
                     row_objs.append({"text": c, "urls": u})
-                rows_cells.append(row_objs)
+                table_cells.append(row_objs)
                 j += 1
 
-            if len(rows_cells) >= 2:
-                out.extend(parse_bitmesra_table(rows_cells))
+            if len(table_cells) >= 2:
+                out.extend(parse_bitmesra_rows(table_cells))
             i = j
         else:
             i += 1
 
-    print(f"BIT Mesra Jina active: {len(out)}")
+    print(f"BIT Mesra Jina active future calls: {len(out)}")
     return out
 
 
@@ -445,7 +438,7 @@ async def fetch_bitmesra():
     return fetch_bitmesra_jina()
 
 
-# ---------------- Merge ----------------
+# ---------------- Merge & Dedupe ----------------
 
 def dedupe(records):
     by_key = {}
@@ -482,7 +475,7 @@ async def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(merged, f, indent=2, ensure_ascii=False)
 
-    print(f"Wrote {len(merged)} unique active calls to {OUT}")
+    print(f"Wrote {len(merged)} unique active future calls to {OUT}")
 
 
 if __name__ == "__main__":
