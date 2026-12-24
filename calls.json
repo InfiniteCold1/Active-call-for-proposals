@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "Scheme": "ANRF",
+    "Agency": "ANRF",
+    "Deadline": "2026-12-31",
+    "Link": ""
+  },
+  {
+    "Scheme": "BIRAC",
+    "Agency": "BIRAC",
+    "Deadline": "2026-12-31",
+    "Link": ""
+  },
+  {
+    "Scheme": "Department of Science & Technology (DST)",
+    "Agency": "Department of Science & Technology (DST)",
+    "Deadline": "2026-12-31",
+    "Link": ""
+  },
+  {
+    "Scheme": "Indian Council of Social Science Research (ICSSR) and Asian Development Bank Institute (ADBI)",
+    "Agency": "Indian Council of Social Science Research (ICSSR) and Asian Development Bank Institute (ADBI)",
+    "Deadline": "2027-01-11",
+    "Link": ""
+  },
+  {
+    "Scheme": "Indian Council of Medical Research (ICMR)",
+    "Agency": "Indian Council of Medical Research (ICMR)",
+    "Deadline": "2027-01-20",
+    "Link": ""
+  },
+  {
+    "Scheme": "European Molecular Biology Organization (EMBO)",
+    "Agency": "European Molecular Biology Organization (EMBO)",
+    "Deadline": "2027-01-22",
+    "Link": ""
+  },
+  {
+    "Scheme": "Department of Science & Technology (DST) and Swiss National Science Foundation (SNSF)",
+    "Agency": "Department of Science & Technology (DST) and Swiss National Science Foundation (SNSF)",
+    "Deadline": "2027-02-26",
+    "Link": ""
+  }
+]
