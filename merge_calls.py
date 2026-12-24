@@ -4,9 +4,7 @@ import urllib.request
 from datetime import date, datetime
 from html.parser import HTMLParser
 
-# 数据源
-PHDPTALKS_URL = "https://phdtalks.org/call-for-proposals"
-DHARWAD_JSON = "https://opensheet.elk.sh/1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM/Sheet1"
+SOURCE_URL = "https://phdtalks.org/call-for-proposals"
 OUT = "calls.json"
 
 UA = {
@@ -16,13 +14,6 @@ UA = {
         "Chrome/120.0.0.0 Safari/537.36"
     )
 }
-
-ROLLING_RE = re.compile(
-    r"(rolling|throughout|year[- ]round|always open|open throughout|"
-    r"ongoing|continuous|accepting|not specified|anytime|–|—)",
-    re.I,
-)
-EXPIRED_RE = re.compile(r"(link\s*expired|\bexpired\b|\bclosed\b|\binactive\b)", re.I)
 
 
 class TableParser(HTMLParser):
@@ -86,38 +77,57 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", clean(s).lower()).strip()
 
 
-def parse_date_any(raw):
-    s = clean(raw).lower()
-    if not s or s in ("–", "-", "—", "n/a"):
-        return "rolling"
-    if any(k in s for k in ["rolling", "throughout", "always open", "accepting", "ongoing"]):
-        return "rolling"
+def parse_deadline(raw):
+    """
+    Returns:
+      ("rolling", None)       for rolling / throughout the year / dash
+      ("date", "YYYY-MM-DD")  for a valid calendar date
+      (None, None)            if empty/unparseable
+    """
+    s = clean(raw)
+    low = s.lower()
 
-    for fmt in ("%d %B %Y", "%d %b %Y", "%d %b, %Y", "%d %B, %Y",
-                "%B %d, %Y", "%b %d, %Y", "%B %d %Y", "%b %d %Y"):
+    if not s or s in ("–", "-", "—", "n/a"):
+        return "rolling", None
+
+    if any(k in low for k in [
+        "throughout the year", "throughout", "rolling",
+        "always open", "accepting", "ongoing", "open throughout"
+    ]):
+        return "rolling", None
+
+    # Standard formats like "22 December 2026" or "31 Dec 2026"
+    for fmt in (
+        "%d %B %Y", "%d %b %Y",
+        "%d %B, %Y", "%d %b, %Y",
+        "%B %d, %Y", "%b %d, %Y",
+        "%B %d %Y", "%b %d %Y",
+    ):
         try:
-            return datetime.strptime(clean(raw), fmt).date().isoformat()
+            return "date", datetime.strptime(s, fmt).date().isoformat()
         except Exception:
             pass
 
-    m = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", clean(raw))
+    # ISO YYYY-MM-DD
+    m = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", s)
     if m:
         try:
-            return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
+            return "date", date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
         except Exception:
             pass
 
-    m = re.search(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", clean(raw))
+    # DD-MM-YYYY or DD/MM/YYYY
+    m = re.search(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", s)
     if m:
         d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
         if mo > 12:
             d, mo = mo, d
         try:
-            return date(y, mo, d).isoformat()
+            return "date", date(y, mo, d).isoformat()
         except Exception:
             pass
 
-    return None
+    return None, None
 
 
 def is_future(iso):
@@ -134,6 +144,7 @@ def normalize_agency(raw):
         ("indiaai", "IndiaAI"),
         ("ministry of earth sciences", "MoES"),
         ("ministry of home affairs", "MHA"),
+        ("bureau of police research", "MHA"),
         ("ministry of statistics", "MoSPI"),
         ("ministry of culture", "Ministry of Culture"),
         ("national centre for polar", "NCPOR"),
@@ -162,83 +173,42 @@ def normalize_agency(raw):
 
 
 def fetch_phdtalks():
-    html = get(PHDPTALKS_URL)
+    html = get(SOURCE_URL)
     parser = TableParser()
     parser.feed(html)
+
     out = []
     for table in parser.tables:
         for row in table:
             if len(row) < 3:
                 continue
+
             title = clean(row[0]["text"])
-            agency = clean(row[1]["text"])
+            agency_raw = clean(row[1]["text"])
             deadline_raw = clean(row[2]["text"])
             links = row[0]["links"] or row[1]["links"] or row[2]["links"]
             link = next((u for u in links if u.startswith("http")), "")
-            if not title or EXPIRED_RE.search(title):
+
+            if not title:
                 continue
 
-            parsed = parse_date_any(deadline_raw)
-            if parsed == "rolling":
+            kind, iso = parse_deadline(deadline_raw)
+
+            if kind == "rolling":
                 deadline = "Rolling"
-            elif parsed and is_future(parsed):
-                deadline = parsed
+            elif kind == "date" and is_future(iso):
+                deadline = iso
             else:
-                continue  # 过去日期或无法解析的日期，跳过
+                continue  # expired or unparseable -> skip
 
             out.append({
                 "Scheme": title,
-                "Agency": normalize_agency(agency),
+                "Agency": normalize_agency(agency_raw),
                 "Deadline": deadline,
                 "Link": link,
             })
-    print(f"PhDTalks: {len(out)} active/rolling calls")
-    return out
 
-
-def fetch_dharwad():
-    out = []
-    try:
-        data = json.loads(get(DHARWAD_JSON))
-        if not isinstance(data, list):
-            data = []
-    except Exception as e:
-        print("Dharwad fetch failed:", e)
-        return []
-
-    for r in data:
-        if not isinstance(r, dict):
-            continue
-        d = {clean(k).lower(): clean(v) for k, v in r.items()}
-        scheme = clean(d.get("scheme") or d.get("title") or "")
-        if not scheme:
-            continue
-        agency_raw = d.get("agnecy") or d.get("agency") or "IIT Dharwad"
-        raw_dl = d.get("deadline") or ""
-        link = d.get("link") or d.get("url") or ""
-
-        if EXPIRED_RE.search(raw_dl) or EXPIRED_RE.search(scheme):
-            continue
-
-        parsed = parse_date_any(raw_dl)
-        if parsed == "rolling":
-            deadline = "Rolling"
-        elif parsed and is_future(parsed):
-            deadline = parsed
-        else:
-            # 未写标准日期但标注“活跃/开放”的条目也保留为 Rolling
-            if re.search(r"(active|open|accepting)", raw_dl + " " + scheme, re.I):
-                deadline = "Rolling"
-            else:
-                continue
-
-        out.append({
-            "Scheme": scheme,
-            "Agency": normalize_agency(agency_raw),
-            "Deadline": deadline,
-            "Link": link,
-        })
-    print(f"IIT Dharwad: {len(out)} active/rolling calls")
+    print(f"Parsed active/rolling rows: {len(out)}")
     return out
 
 
@@ -261,14 +231,13 @@ def dedupe(records):
 
 
 def main():
-    phd = fetch_phdtalks()
-    dharwad = fetch_dharwad()
-    merged = dedupe(phd + dharwad)
+    rows = fetch_phdtalks()
+    merged = dedupe(rows)
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(merged, f, indent=2, ensure_ascii=False)
 
-    print(f"Wrote {len(merged)} unique active/rolling calls to {OUT}")
+    print(f"Wrote {len(merged)} unique calls to {OUT}")
 
 
 if __name__ == "__main__":
