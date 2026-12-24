@@ -51,7 +51,6 @@
     .open { background: #166534; color: #bbf7d0; }
     .closing_soon { background: #92400e; color: #fde68a; }
     .rolling { background: #1e40af; color: #bfdbfe; }
-    .unknown { background: #334155; color: #94a3b8; }
     a.apply {
       color: #7dd3fc;
       text-decoration: none;
@@ -72,7 +71,6 @@
       cursor: pointer;
     }
 
-    /* Mobile stacked cards */
     @media (max-width: 700px) {
       body { padding: 18px 12px; }
       h1 { font-size: 20px; margin-bottom: 14px; }
@@ -174,212 +172,79 @@ function escapeHtml(s) {
   }[m]));
 }
 
-function normKey(s) {
-  return String(s || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+function norm(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-function normalizeTitleForDedupe(title) {
-  return normKey(title)
-    .replace(/^call for proposals? /, "")
-    .replace(/^invitation for /, "")
-    .replace(/^call for /, "")
-    .replace(/ research proposals? /g, " ")
-    .replace(/ proposals? /g, " ")
-    .replace(/ fellowship /g, " fellowship ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function urlKey(link) {
-  try {
-    const u = new URL(link);
-    const host = u.hostname.toLowerCase();
-    const path = u.pathname.toLowerCase().replace(/\/+$/, "");
-    if ((path === "" || path === "/") && !u.search) return "";
-    if (path.length < 12 && !u.search) return "";
-    return host + path + u.search.toLowerCase();
-  } catch {
-    return "";
-  }
-}
-
-function dedupeRows(rows) {
-  const seen = new Set();
-  const seenDeepLinks = new Set();
-  const out = [];
-
-  for (const row of rows) {
-    const rawTitle = row.Scheme || row.Title || "";
-    const title = normalizeTitleForDedupe(rawTitle);
-    const agency = String(row.Agency || row.Agnecy || "")
-      .toLowerCase()
-      .trim();
-
-    if (!title) continue;
-
-    const key = title + "|" + agency;
-    if (seen.has(key)) continue;
-
-    const dk = urlKey(row.Link || row.URL || "");
-    if (dk && seenDeepLinks.has(dk)) continue;
-
-    seen.add(key);
-    if (dk) seenDeepLinks.add(dk);
-    out.push(row);
-  }
-
-  return out;
-}
-
-function formatDisplay(dt) {
+function formatDisplay(iso) {
+  const dt = new Date(iso + "T00:00:00Z");
   return dt.toLocaleDateString("en-GB", {
     day: "2-digit", month: "short", year: "numeric", timeZone: "UTC"
   });
-}
-
-function parseDeadline(raw) {
-  if (!raw) return { iso: null, rolling: false, display: "—" };
-
-  let s = String(raw).trim();
-  if (!s) return { iso: null, rolling: false, display: "—" };
-
-  s = s.replace(/Deecmber/gi, "December");
-
-  if (/rolling/i.test(s)) {
-    return { iso: null, rolling: true, display: "Rolling" };
-  }
-
-  let dm = s.match(/^Date\((\d{4}),(\d{1,2}),(\d{1,2})\)/);
-  if (dm) {
-    const y = +dm[1], mo = +dm[2] + 1, d = +dm[3];
-    const dt = new Date(Date.UTC(y, mo - 1, d));
-    if (!isNaN(dt)) {
-      return {
-        iso: dt.toISOString().slice(0, 10),
-        rolling: false,
-        display: formatDisplay(dt)
-      };
-    }
-  }
-
-  let m = s.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
-  if (m) {
-    const y = +m[1], mo = +m[2], d = +m[3];
-    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-      const dt = new Date(Date.UTC(y, mo - 1, d));
-      if (!isNaN(dt)) {
-        return {
-          iso: dt.toISOString().slice(0, 10),
-          rolling: false,
-          display: formatDisplay(dt)
-        };
-      }
-    }
-  }
-
-  m = s.match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
-  if (m) {
-    let a = +m[1], b = +m[2], y = +m[3];
-    let d = a, mo = b;
-    if (mo > 12 && d <= 12) {
-      d = b;
-      mo = a;
-    }
-    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
-      const dt = new Date(Date.UTC(y, mo - 1, d));
-      if (!isNaN(dt)) {
-        return {
-          iso: dt.toISOString().slice(0, 10),
-          rolling: false,
-          display: formatDisplay(dt)
-        };
-      }
-    }
-  }
-
-  m = s.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9}),?\s+(\d{4})/);
-  if (m) {
-    const parsed = Date.parse(`${m[1]} ${m[2]} ${m[3]}`);
-    if (!isNaN(parsed)) {
-      const dt = new Date(parsed);
-      return {
-        iso: dt.toISOString().slice(0, 10),
-        rolling: false,
-        display: formatDisplay(dt)
-      };
-    }
-  }
-
-  const parsed = Date.parse(s);
-  if (!isNaN(parsed)) {
-    const dt = new Date(parsed);
-    return {
-      iso: dt.toISOString().slice(0, 10),
-      rolling: false,
-      display: formatDisplay(dt)
-    };
-  }
-
-  return { iso: null, rolling: false, display: s };
 }
 
 function render(rows) {
   const todayIso = new Date().toISOString().slice(0, 10);
   const todayUtc = new Date(todayIso + "T00:00:00Z");
 
+  const seen = new Set();
   const calls = [];
 
-  for (const row of dedupeRows(rows)) {
-    const scheme = (row.Scheme || row.Title || "").trim();
+  for (const row of rows) {
+    const scheme = String(row.Scheme || row.Title || "").trim();
     if (!scheme) continue;
 
-    const agency = (
-      row.Agency ||
-      row.Agnecy ||
-      row.Organisation ||
-      ""
-    ).trim();
+    const agency = String(row.Agency || row.Agnecy || "—").trim() || "—";
+    const rawDl = String(row.Deadline || "").trim();
+    const url = String(row.Link || row.URL || "").trim();
 
-    const dl = parseDeadline(row.Deadline);
-    const link = (row.Link || row.URL || "").trim();
+    const key = norm(scheme).slice(0, 80) + "|" + norm(agency);
+    if (seen.has(key)) continue;
+    seen.add(key);
 
-    let status = "unknown";
-
-    if (dl.rolling) {
-      status = "rolling";
-    } else if (dl.iso) {
-      const dlDate = new Date(dl.iso + "T00:00:00Z");
-      const delta = Math.round((dlDate - todayUtc) / 86400000);
-
-      if (delta < 0) status = "closed";
-      else if (delta <= 7) status = "closing_soon";
-      else status = "open";
+    if (/^rolling$/i.test(rawDl) || /rolling|throughout|ongoing|always open/i.test(rawDl)) {
+      calls.push({
+        title: scheme,
+        agency,
+        deadline: "9999-12-31",
+        display: "Rolling",
+        status: "rolling",
+        url,
+        sortRolling: 1
+      });
+      continue;
     }
 
-    if (status === "closed") continue;
+    const m = rawDl.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) continue;
+    const iso = `${m[1]}-${m[2]}-${m[3]}`;
+
+    // 关键：页面端也会过滤过去日期，过期立即隐藏
+    if (iso < todayIso) continue;
+
+    const dlUtc = new Date(iso + "T00:00:00Z");
+    const delta = Math.round((dlUtc - todayUtc) / 86400000);
 
     calls.push({
       title: scheme,
-      agency: agency || "—",
-      deadline: dl.iso,
-      display: dl.display,
-      status,
-      url: link
+      agency,
+      deadline: iso,
+      display: formatDisplay(iso),
+      status: delta <= 7 ? "closing_soon" : "open",
+      url,
+      sortRolling: 0
     });
   }
 
-  calls.sort((a, b) =>
-    (a.deadline || "9999").localeCompare(b.deadline || "9999")
-  );
+  calls.sort((a, b) => {
+    if (a.sortRolling !== b.sortRolling) return a.sortRolling - b.sortRolling;
+    if (a.sortRolling === 0) return a.deadline.localeCompare(b.deadline);
+    return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
+  });
 
   const tbody = document.getElementById("rows");
-
   if (!calls.length) {
-    tbody.innerHTML =
-      '<tr><td colspan="5" class="empty">No open calls right now.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="empty">No active calls right now.</td></tr>';
     return;
   }
 
@@ -387,9 +252,7 @@ function render(rows) {
     const linkHtml = c.url
       ? `<a class="apply" href="${escapeHtml(c.url)}" target="_blank" rel="noopener">Apply →</a>`
       : "—";
-
-    const statusText = c.status.replace("_", " ");
-
+    const statusText = c.status === "closing_soon" ? "closing soon" : c.status;
     return `<tr>
       <td class="scheme">${escapeHtml(c.title)}</td>
       <td class="agency">${escapeHtml(c.agency)}</td>
