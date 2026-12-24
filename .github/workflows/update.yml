@@ -17,30 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install Python packages
-        run: pip install httpx python-dateutil beautifulsoup4 lxml
-
-      - name: Run merge script
+      - name: Run merge script (no external packages)
         run: python merge_calls.py
 
-      - name: Commit updated calls.json
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add calls.json
-
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Update calls.json $(date -u +%F)"
-            git pull --rebase origin main || true
-            git push || (git pull --rebase origin main && git push)
-          fi
+      - name: Auto-commit calls.json
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update calls.json"
+          file_pattern: calls.json
