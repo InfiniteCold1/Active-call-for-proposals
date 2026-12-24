@@ -44,10 +44,27 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", clean(s).lower()).strip()
 
 
+def balance_brackets(s):
+    """Keep balanced parentheses and close any unmatched '('."""
+    out = []
+    depth = 0
+    for ch in s:
+        if ch == "(":
+            depth += 1
+            out.append(ch)
+        elif ch == ")":
+            if depth > 0:
+                depth -= 1
+                out.append(ch)
+            # drop stray unmatched ')'
+        else:
+            out.append(ch)
+    if depth > 0:
+        out.append(")" * depth)
+    return "".join(out)
+
+
 def parse_date(raw):
-    """
-    Returns ("rolling", None), ("date", "YYYY-MM-DD"), or (None, None).
-    """
     s = clean(raw)
     if not s:
         return None, None
@@ -59,18 +76,13 @@ def parse_date(raw):
     if EXPIRED_RE.search(s):
         return None, None
 
-    # Remove labels like "Last Date:"
     s2 = re.sub(
         r"^(deadline|last\s*date|closing\s*date|due\s*date|closing|apply\s*by)\s*[:\-]?\s*",
         "", s, flags=re.I
     ).strip()
-
-    # Ordinal suffixes: 31st -> 31
     s2 = re.sub(r"(\d{1,2})(st|nd|rd|th)\b", r"\1", s2, flags=re.I)
-    # 30-Dec-2026 -> 30 Dec 2026
     s2 = re.sub(r"(\d{1,2})-([A-Za-z]{3,9})-(\d{4})", r"\1 \2 \3", s2)
 
-    # Google Sheets Date(YYYY, M, D) — month is 0-based
     m = re.search(r"Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})\)", s2)
     if m:
         try:
@@ -78,7 +90,6 @@ def parse_date(raw):
         except Exception:
             pass
 
-    # ISO YYYY-MM-DD
     m = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", s2)
     if m:
         try:
@@ -86,7 +97,6 @@ def parse_date(raw):
         except Exception:
             pass
 
-    # DD-MM-YYYY or DD/MM/YYYY
     m = re.search(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", s2)
     if m:
         d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -97,15 +107,7 @@ def parse_date(raw):
         except Exception:
             pass
 
-    # 30 Dec 2026 / 30 December 2026
-    for fmt in ("%d %b %Y", "%d %B %Y"):
-        try:
-            return "date", datetime.strptime(s2, fmt).date().isoformat()
-        except Exception:
-            pass
-
-    # Dec 30, 2026 / December 30, 2026
-    for fmt in ("%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y"):
+    for fmt in ("%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y"):
         try:
             return "date", datetime.strptime(s2, fmt).date().isoformat()
         except Exception:
@@ -203,23 +205,42 @@ def clean_title(raw):
     t = clean(raw)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
     t = t.replace("**", "").replace("__", "").replace("`", "")
-    t = re.sub(r"\s*(Active|Expired|Apply Now|View Official.*)\s*$", "", t, flags=re.I)
-    t = t.strip(" -|•>[]()")
+
+    # Remove status words only outside brackets
+    t = re.sub(r"\s*(Active|Expired|Apply Now|View Official.*)$", "", t, flags=re.I)
+    # Strip leading/trailing separators but NOT parentheses
+    t = t.strip(" -|•>.")
+    # Remove unmatched leading '(' if any
+    t = t.lstrip("(").strip()
+
+    # Trim description after period if followed by known sentence starters
     t = re.split(
         r"\.\s+(?=(Investigator|Follow-on|Applications|Subject|The\s|This\s|Covers|Research subject|Indian\s|Letter\s|Refer\s))",
         t, maxsplit=1, flags=re.I
     )[0].strip()
+
     t = re.split(r",\s+including\s+", t, maxsplit=1, flags=re.I)[0].strip()
+
+    # Trim trailing dash + year/description safely outside brackets
+    m = re.match(r"^(.+?\))\s*[–-]\s*\d{4}$", t)
+    if m and len(m.group(1)) >= 20:
+        t = m.group(1).strip()
+
     parts = re.split(r"\s+[–-]\s+", t, maxsplit=1)
     if len(parts) == 2 and len(parts[0]) >= 20:
         t = parts[0].strip()
+
     m = re.match(r"^(.+?)\s+[–-]\s+([a-z].*)$", t)
     if m and len(m.group(1)) >= 10:
         t = m.group(1).strip()
-    t = re.sub(r"\s*(Active|Expired|View Official.*|Apply Now.*)\s*$", "", t, flags=re.I)
-    t = clean(t).strip(" -|•>[]()")
+
+    t = re.sub(r"\s*(Active|Expired|View Official.*|Apply Now.*)$", "", t, flags=re.I)
+    t = clean(t).strip(" -|•>.")
+    t = balance_brackets(t)
+
     if len(t) > 140:
-        t = t[:137].rstrip() + "…"
+        cut = t[:137].rsplit(" ", 1)[0].rstrip(" -|•,.;:") + "…"
+        t = balance_brackets(cut)
     return t
 
 
@@ -237,7 +258,6 @@ def extract_urls(text):
 
 
 def parse_matrix(matrix):
-    """Parse any table: list of rows, each row list of {'text': str, 'urls': [str]}."""
     if not matrix or len(matrix) < 1:
         return []
 
