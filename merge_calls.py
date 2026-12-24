@@ -1,6 +1,4 @@
-import asyncio
 import csv
-import difflib
 import io
 import json
 import re
@@ -8,24 +6,8 @@ import urllib.request
 from datetime import date, datetime
 from urllib.parse import urljoin
 
-try:
-    from dateutil import parser as date_parser
-except Exception:
-    date_parser = None
-
-try:
-    from playwright.async_api import async_playwright
-except Exception:
-    async_playwright = None
-
-SHEET_ID = "1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM"
-DHARWAD_ENDPOINTS = [
-    f"https://opensheet.elk.sh/{SHEET_ID}/Sheet1",
-    f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/export?format=csv",
-    f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Sheet1",
-    f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/pub?output=csv",
-    f"https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:json",
-]
+DHARWAD_JSON = "https://opensheet.elk.sh/1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM/Sheet1"
+DHARWAD_CSV = "https://docs.google.com/spreadsheets/d/1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM/gviz/tq?tqx=out:csv&sheet=Sheet1"
 BITMESRA_URL = "https://bitmesra.ac.in/Other-Department-Pages/content/1/202/698"
 BITMESRA_BASE = "https://bitmesra.ac.in"
 BITMESRA_JINA = "https://r.jina.ai/" + BITMESRA_URL
@@ -36,9 +18,7 @@ UA = {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/120.0.0.0 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/json,text/csv,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
+    )
 }
 
 ROLLING_RE = re.compile(
@@ -77,29 +57,19 @@ def strip_markdown(s):
 
 def clean_scheme_title(s):
     t = strip_markdown(s)
-    if not t or BAD_TITLE_RE.search(t) and len(t) < 70:
+    if not t or (BAD_TITLE_RE.search(t) and len(t) < 70):
         return ""
-
-    # Remove "Active / Expired / Apply Now" trailing labels
     t = re.sub(r"\s*(Active|Expired|Apply Now|View Official.*|Apply Online.*)\s*$", "", t, flags=re.I)
     t = t.strip(" -|•>[]()")
-
-    # Trim long description sentence after period (e.g. ". Follow-on research...", ". Investigator-initiated...")
     m = re.split(
         r"\.\s+(?=(Follow-on|Investigator|Applications|Subject|The\s|This\s|Research subject|Eligibility))",
-        t,
-        maxsplit=1,
-        flags=re.I,
+        t, maxsplit=1, flags=re.I,
     )
     if m and len(m[0]) >= 15:
         t = m[0].strip()
-
-    # Trim dash description if following part starts lowercase (e.g. "Postdoctoral Fellowships – internationally mobile...")
     m2 = re.split(r"\s+[–-]\s+(?=[a-z])", t, maxsplit=1)
     if m2 and len(m2[0]) >= 12:
         t = m2[0].strip()
-
-    # Remove trailing status words again
     t = re.sub(r"\s*(Active|Expired|View Official.*|Apply Now.*)\s*$", "", t, flags=re.I)
     t = clean(t).strip(" -|•>[]()")
     if len(t) > 140:
@@ -109,7 +79,6 @@ def clean_scheme_title(s):
 
 def infer_agency(text, link=""):
     blob = (clean(text) + " " + clean(link)).lower()
-
     if ("icssr" in blob or "social science research" in blob) and ("adbi" in blob or "asian development bank" in blob):
         return "ICSSR & ADBI"
     if ("dst" in blob or "department of science" in blob) and ("snsf" in blob or "swiss" in blob):
@@ -158,13 +127,10 @@ def infer_agency(text, link=""):
 def normalize_agency(agency, title="", link=""):
     s = clean(agency)
     low = s.lower()
-
-    # Handle combined ICSSR & ADBI even if agency cell is long
     if ("icssr" in low or "social science" in low) and ("adbi" in low or "asian development bank" in low):
         return "ICSSR & ADBI"
     if ("dst" in low or "science & technology" in low or "science and technology" in low) and ("snsf" in low or "swiss" in low or "switzerland" in low):
         return "DST-SNSF"
-
     aliases = [
         ("swiss national science foundation", "DST-SNSF"),
         ("snsf", "DST-SNSF"),
@@ -200,25 +166,19 @@ def normalize_agency(agency, title="", link=""):
         ("ugc", "UGC"),
         ("aicte", "AICTE"),
     ]
-
     for key, val in aliases:
         if key in low:
             return val
-
     m = re.search(r"\(([A-Z][A-Z0-9&./-]{1,12})\)", s)
     if m:
         return m.group(1)
-
-    # Infer if agency is empty or generic
     if not s or s == "—" or len(s) > 120:
         inferred = infer_agency(title, link)
         if inferred:
             return inferred
-
     inferred = infer_agency(s, "")
     if inferred and (not s or len(s) > 60):
         return inferred
-
     return s[:60] if s else (infer_agency(title, link) or "—")
 
 
@@ -227,9 +187,9 @@ def is_agency_like(text):
     low = t.lower()
     if not t or len(low) > 180:
         return False
-    if ("icssr" in low and ("adbi" in low or "asian development bank" in low)):
+    if "icssr" in low and ("adbi" in low or "asian development bank" in low):
         return True
-    if (("dst" in low or "science" in low) and ("snsf" in low or "swiss" in low)):
+    if ("dst" in low or "science" in low) and ("snsf" in low or "swiss" in low):
         return True
     keywords = [
         "agency", "council", "department", "ministry", "foundation",
@@ -240,7 +200,6 @@ def is_agency_like(text):
         "social science", "defence research", "atomic energy"
     ]
     if any(k in low for k in keywords):
-        # Avoid matching long scheme titles that merely contain "research"
         if len(low) <= 110:
             return True
     return False
@@ -262,9 +221,6 @@ def extract_urls(text):
 
 
 def parse_deadline(raw):
-    """
-    Returns ("rolling", None), ("date", "YYYY-MM-DD"), or (None, None)
-    """
     s = clean(raw)
     if not s:
         return None, None
@@ -272,17 +228,10 @@ def parse_deadline(raw):
         return "rolling", None
     if CLOSED_RE.search(s):
         return None, None
-
-    s2 = re.sub(
-        r"^(deadline|last date|closing date|due date|closing|apply by)\s*[:\-]?\s*",
-        "",
-        s,
-        flags=re.I,
-    ).strip()
+    s2 = re.sub(r"^(deadline|last date|closing date|due date|closing|apply by)\s*[:\-]?\s*", "", s, flags=re.I).strip()
     s2 = re.sub(r"(\d{1,2})(st|nd|rd|th)\b", r"\1", s2, flags=re.I)
     s2 = re.sub(r"(\d{1,2})-([A-Za-z]{3,9})-(\d{4})", r"\1 \2 \3", s2)
 
-    # Google Sheets Date(YYYY, M, D) — month 0-based
     m = re.search(r"Date\((\d{4}),(\d{1,2}),(\d{1,2})\)", s2)
     if m:
         try:
@@ -290,7 +239,6 @@ def parse_deadline(raw):
         except Exception:
             pass
 
-    # ISO YYYY-MM-DD
     m = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", s2)
     if m:
         try:
@@ -298,7 +246,6 @@ def parse_deadline(raw):
         except Exception:
             pass
 
-    # DD-MM-YYYY / DD/MM/YYYY
     m = re.search(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", s2)
     if m:
         d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -309,32 +256,13 @@ def parse_deadline(raw):
         except Exception:
             pass
 
-    # 30 Dec 2026 / 30th December 2026
-    m = re.search(r"(\d{1,2})\s+([A-Za-z]{3,9}),?\s+(\d{4})", s2)
-    if m:
-        for fmt in ("%d %b %Y", "%d %B %Y"):
-            try:
-                return "date", datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", fmt).date().isoformat()
-            except Exception:
-                pass
-
-    # Dec 30, 2026
-    m = re.search(r"([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})", s2)
-    if m:
-        for fmt in ("%b %d %Y", "%B %d %Y"):
-            try:
-                return "date", datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", fmt).date().isoformat()
-            except Exception:
-                pass
-
-    if date_parser:
-        for dayfirst in (True, False):
-            try:
-                dt = date_parser.parse(s2, dayfirst=dayfirst, fuzzy=True).date()
-                if 2024 <= dt.year <= 2040:
-                    return "date", dt.isoformat()
-            except Exception:
-                pass
+    for fmt in ("%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y"):
+        try:
+            dt = datetime.strptime(s2, fmt).date()
+            if 2024 <= dt.year <= 2040:
+                return "date", dt.isoformat()
+        except Exception:
+            pass
 
     return None, None
 
@@ -356,16 +284,13 @@ def parse_dharwad_rows(rows):
         if not isinstance(r, dict):
             continue
         d = {clean(k).lower(): clean(v) for k, v in r.items()}
-        raw_scheme = d.get("scheme") or d.get("title") or d.get("name") or ""
-        scheme = clean_scheme_title(raw_scheme)
+        scheme = clean_scheme_title(d.get("scheme") or d.get("title") or d.get("name") or "")
         raw_agency = d.get("agnecy") or d.get("agency") or d.get("sponsor") or ""
         raw_dl = d.get("deadline") or d.get("last date") or ""
         urls = extract_urls(d.get("link") or d.get("url") or "")
         link = urls[0] if urls else ""
-
         if not scheme:
             continue
-
         kind, iso = parse_deadline(raw_dl)
         if kind == "rolling":
             deadline = "Rolling"
@@ -373,67 +298,40 @@ def parse_dharwad_rows(rows):
             deadline = iso
         else:
             continue
-
         agency = normalize_agency(raw_agency, scheme, link)
-        out.append({
-            "Scheme": scheme,
-            "Agency": agency or "—",
-            "Deadline": deadline,
-            "Link": link,
-        })
-
+        out.append({"Scheme": scheme, "Agency": agency or "—", "Deadline": deadline, "Link": link})
     print(f"Dharwad active/rolling calls: {len(out)}")
     return out
 
 
 def fetch_dharwad():
-    for idx, url in enumerate(DHARWAD_ENDPOINTS):
-        try:
-            text = get(url)
-            if idx == 0 or url.endswith("csv") or "out:csv" in url or "output=csv" in url or "format=csv" in url:
-                data = json.loads(text)
-                if isinstance(data, list) and data:
-                    return parse_dharwad_rows(data)
-            elif "out:json" in url:
-                m = re.search(r"setResponse\((.*)\);?\s*$", text, re.S)
-                if m:
-                    data = json.loads(m.group(1))
-                    table = data.get("table", {})
-                    cols = [c.get("label", "").lower() for c in table.get("cols", [])]
-                    rows = []
-                    for r in table.get("rows", []):
-                        cells = r.get("c", [])
-                        obj = {}
-                        for i, col in enumerate(cols):
-                            if i < len(cells) and cells[i]:
-                                obj[col] = cells[i].get("f") or cells[i].get("v") or ""
-                        rows.append(obj)
-                    if rows:
-                        return parse_dharwad_rows(rows)
-            else:
-                rows = list(csv.DictReader(io.StringIO(text)))
-                if rows:
-                    return parse_dharwad_rows(rows)
-        except Exception as e:
-            print(f"Dharwad endpoint {idx} failed: {e}")
-
+    try:
+        data = json.loads(get(DHARWAD_JSON))
+        if isinstance(data, list) and data:
+            return parse_dharwad_rows(data)
+    except Exception as e:
+        print("Dharwad JSON failed:", e)
+    try:
+        rows = list(csv.DictReader(io.StringIO(get(DHARWAD_CSV))))
+        if rows:
+            return parse_dharwad_rows(rows)
+    except Exception as e:
+        print("Dharwad CSV failed:", e)
     print("Dharwad active/rolling calls: 0")
     return []
 
 
-# ---------------- BIT Mesra ----------------
+# ---------------- BIT Mesra (Jina) ----------------
 
 def parse_bitmesra_rows(rows):
     if not rows or len(rows) < 2:
         return []
-
     header_idx = 0
     for i, row in enumerate(rows[:8]):
         joined = " ".join(clean(c.get("text", "")).lower() for c in row)
         if sum(1 for kw in ["agency", "deadline", "last date", "scheme", "title", "link", "call", "proposal"] if kw in joined) >= 2:
             header_idx = i
             break
-
     headers = [clean(c.get("text", "")).lower() for c in rows[header_idx]]
 
     def find_col(include, exclude=()):
@@ -460,8 +358,6 @@ def parse_bitmesra_rows(rows):
         joined = " ".join(cells)
         if CLOSED_RE.search(joined):
             continue
-
-        # 1) Deadline
         kind, iso = None, None
         if d_col is not None and d_col < len(cells):
             kind, iso = parse_deadline(cells[d_col])
@@ -476,8 +372,6 @@ def parse_bitmesra_rows(rows):
             deadline = iso
         else:
             continue
-
-        # 2) Agency
         agency_raw = ""
         if a_col is not None and a_col < len(cells):
             agency_raw = cells[a_col]
@@ -488,14 +382,8 @@ def parse_bitmesra_rows(rows):
                 if c and is_agency_like(c):
                     agency_raw = c
                     break
-
-        # 3) Scheme title (reject bad link text like "View Official Call and Eligibility (PDF)")
-        scheme_raw = ""
-        if s_col is not None and s_col < len(cells):
-            scheme_raw = cells[s_col]
-
+        scheme_raw = cells[s_col] if s_col is not None and s_col < len(cells) else ""
         scheme = clean_scheme_title(scheme_raw)
-
         if not scheme or BAD_TITLE_RE.search(scheme):
             candidates = []
             for idx, c in enumerate(cells):
@@ -503,11 +391,7 @@ def parse_bitmesra_rows(rows):
                     continue
                 if not c or len(c) < 10:
                     continue
-                if BAD_TITLE_RE.search(c):
-                    continue
-                if parse_deadline(c)[0]:
-                    continue
-                if is_agency_like(c) and len(c) < 85:
+                if BAD_TITLE_RE.search(c) or parse_deadline(c)[0] or is_agency_like(c):
                     continue
                 cleaned = clean_scheme_title(c)
                 if cleaned and not BAD_TITLE_RE.search(cleaned):
@@ -515,11 +399,8 @@ def parse_bitmesra_rows(rows):
             if candidates:
                 candidates.sort(reverse=True)
                 scheme = candidates[0][1]
-
         if not scheme or BAD_TITLE_RE.search(scheme):
             continue
-
-        # 4) Link
         link = ""
         if l_col is not None and l_col < len(row):
             urls = row[l_col].get("urls") or []
@@ -535,38 +416,120 @@ def parse_bitmesra_rows(rows):
             urls = extract_urls(joined)
             if urls:
                 link = urls[0]
-
         agency = normalize_agency(agency_raw, scheme, link)
-
-        out.append({
-            "Scheme": scheme,
-            "Agency": agency or "—",
-            "Deadline": deadline,
-            "Link": link,
-        })
-
+        out.append({"Scheme": scheme, "Agency": agency or "—", "Deadline": deadline, "Link": link})
     print(f"BIT Mesra active/rolling calls: {len(out)}")
     return out
 
 
-async def fetch_bitmesra_playwright():
-    if async_playwright is None:
-        return []
+def fetch_bitmesra():
     try:
-        async with async_playwright() as p:
-            browser = await p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])
-            page = await browser.new_page(user_agent=UA["User-Agent"])
-            await page.goto(BITMESRA_URL, wait_until="networkidle", timeout=90000)
-            await page.wait_for_timeout(4000)
+        text = get(BITMESRA_JINA, timeout=60)
+    except Exception as e:
+        print("Jina failed:", e)
+        return []
+    lines = text.splitlines()
+    out = []
+    i = 0
+    while i < len(lines) - 1:
+        if "|" in lines[i] and re.match(r"^\s*\|?\s*:?-{2,}", lines[i + 1]):
+            def split_row(line):
+                return [strip_markdown(c) for c in line.strip().strip("|").split("|")]
+            header = split_row(lines[i])
+            table_cells = [[{"text": h, "urls": extract_urls(h)} for h in header]]
+            j = i + 2
+            while j < len(lines) and "|" in lines[j] and lines[j].strip():
+                if re.match(r"^\s*\|?\s*:?-{2,}", lines[j]):
+                    j += 1
+                    continue
+                cells = split_row(lines[j])
+                row_urls = extract_urls(lines[j])
+                if not row_urls and j + 1 < len(lines):
+                    row_urls = extract_urls(lines[j + 1])
+                row_objs = [{"text": c, "urls": extract_urls(c) or row_urls} for c in cells]
+                table_cells.append(row_objs)
+                j += 1
+            if len(table_cells) >= 2:
+                out.extend(parse_bitmesra_rows(table_cells))
+            i = j
+        else:
+            i += 1
+    return out
 
-            tables = await page.evaluate("""
-                () => {
-                  function urlsFrom(td) {
-                    const urls = new Set();
-                    td.querySelectorAll('a[href]').forEach(a => {
-                      let h = (a.getAttribute('href') || '').trim();
-                      if (h && !h.startsWith('javascript:') && !h.startsWith('#')) {
-                        if (h.startsWith('/')) h = 'https://bitmesra.ac.in' + h;
-                        urls.add(h);
-                      }
-                      const oc = a.getAttribute('onclic
+
+# ---------------- Dedupe ----------------
+
+STOP_WORDS = {
+    "call", "for", "proposal", "proposals", "research", "scheme", "programme",
+    "program", "under", "the", "of", "and", "in", "to", "on", "a", "an", "by",
+    "with", "from", "at"
+}
+
+
+def core_title(title):
+    t = norm(title)
+    t = re.sub(r"\([^)]*\)", " ", t)
+    words = [w for w in t.split() if w not in STOP_WORDS]
+    return " ".join(words).strip()
+
+
+def is_duplicate_title(t1, t2):
+    if not t1 or not t2:
+        return False
+    if t1 == t2:
+        return True
+    if len(t1) >= 15 and len(t2) >= 15 and (t1 in t2 or t2 in t1):
+        return True
+    return False
+
+
+def dedupe(records):
+    result = []
+    for r in records:
+        dup_idx = -1
+        r_key = core_title(r["Scheme"])
+        r_norm = norm(r["Scheme"])
+        r_link = r["Link"].lower()
+        for idx, old in enumerate(result):
+            old_key = core_title(old["Scheme"])
+            old_norm = norm(old["Scheme"])
+            old_link = old["Link"].lower()
+            same_agency = norm(old["Agency"]) == norm(r["Agency"]) or old["Agency"] == "—" or r["Agency"] == "—"
+            same_link = bool(r_link and old_link and len(r_link) > 30 and r_link == old_link)
+            if same_link or (same_agency and (is_duplicate_title(r_key, old_key) or is_duplicate_title(r_norm, old_norm))):
+                dup_idx = idx
+                break
+        if dup_idx == -1:
+            result.append(r)
+        else:
+            old = result[dup_idx]
+            if old["Agency"] == "—" and r["Agency"] != "—":
+                old["Agency"] = r["Agency"]
+            if not old["Link"] and r["Link"]:
+                old["Link"] = r["Link"]
+            if len(r["Scheme"]) < len(old["Scheme"]) and len(r["Scheme"]) >= 12:
+                old["Scheme"] = r["Scheme"]
+            if old["Deadline"] == "Rolling" and r["Deadline"] != "Rolling":
+                old["Deadline"] = r["Deadline"]
+            elif r["Deadline"] != "Rolling" and old["Deadline"] != "Rolling" and r["Deadline"] < old["Deadline"]:
+                old["Deadline"] = r["Deadline"]
+
+    def sort_key(x):
+        is_rolling = 1 if x["Deadline"] == "Rolling" else 0
+        return (is_rolling, x["Deadline"] if not is_rolling else "", x["Scheme"].lower())
+
+    result.sort(key=sort_key)
+    return result
+
+
+def main():
+    dharwad = fetch_dharwad()
+    bitmesra = fetch_bitmesra()
+    merged = dedupe(dharwad + bitmesra)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(merged, f, indent=2, ensure_ascii=False)
+    print(f"Wrote {len(merged)} unique active/rolling calls to {OUT}")
+
+
+if __name__ == "__main__":
+    main()
