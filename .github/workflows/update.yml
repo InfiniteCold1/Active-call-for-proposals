@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run merge script (no external packages)
+      - name: Run merge script
         run: python merge_calls.py
 
       - name: Auto-commit calls.json
