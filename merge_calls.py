@@ -5,7 +5,7 @@ DHARWAD_JSON = "https://opensheet.elk.sh/1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_A
 DHARWAD_CSV = "https://docs.google.com/spreadsheets/d/1t352KbG0gFpu_QK7BVjBrcwLy5Kthq4JmHRy_AtVHUM/gviz/tq?tqx=out:csv&sheet=Sheet1"
 BITMESRA_JINA = "https://r.jina.ai/https://bitmesra.ac.in/Other-Department-Pages/content/1/202/698"
 OUT = "calls.json"
-UA = {"User-Agent": "Mozilla/5.0"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
 
 def get(url):
@@ -23,14 +23,6 @@ def parse_date(raw):
     for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d", "%d %b %Y", "%d %B %Y"):
         try:
             return datetime.strptime(s, fmt).date().isoformat()
-        except Exception:
-            pass
-    m = re.search(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})", s)
-    if m:
-        try:
-            return datetime.strptime(
-                f"{m.group(1)}-{m.group(2)}-{m.group(3)}", "%d-%m-%Y"
-            ).date().isoformat()
         except Exception:
             pass
     return None
@@ -59,8 +51,7 @@ def fetch_dharwad():
         pass
     if not rows:
         try:
-            for r in csv.DictReader(io.StringIO(get(DHARWAD_CSV))):
-                rows.append(r)
+            rows = list(csv.DictReader(io.StringIO(get(DHARWAD_CSV))))
         except Exception:
             pass
 
@@ -88,31 +79,23 @@ def fetch_bitmesra():
     out = []
     try:
         text = get(BITMESRA_JINA)
-        # Split the Jina output into individual call blocks using the ➡ marker
-        blocks = re.split(r"➡\s*", text)
-        for block in blocks[1:]:
-            block = block.strip()
-            if not block:
-                continue
+        # Jina returns one arrow block per call:
+        # ➡ 1 <Agency><DD-MM-YYYY or Throughout the year><Title>...Active
+        pattern = re.compile(
+            r"➡\s*\d+\s+(.+?)(\d{2}-\d{2}-\d{4}|Throughout the year)\s+(.+?)(?=Active|➡|$)",
+            re.S | re.I,
+        )
 
-            # Match: <index> <agency> <date or rolling text> <scheme title>
-            m = re.match(
-                r"(\d+)\s+(.+?)\s+(\d{2}-\d{2}-\d{4}|Throughout the year)\s+(.+)",
-                block,
-                re.S | re.I,
-            )
-            if not m:
-                continue
+        for m in pattern.finditer(text):
+            agency = re.sub(r"\s+", " ", m.group(1)).strip()
+            raw_date = m.group(2).strip()
+            rest = m.group(3).strip()
 
-            agency = m.group(2).strip()
-            raw_date = m.group(3).strip()
-            rest = m.group(4).strip()
+            # Title: cut at first link bracket or "View Official"
+            title = re.split(r"\[1\)|View Official|Apply Online|Active", rest, maxsplit=1)[0]
+            title = re.sub(r"\s+", " ", title).strip().rstrip(".")
 
-            # Scheme title is the first sentence before link markers or status
-            title = re.split(r"\s*\[1\)|Active$", rest, maxsplit=1)[0].strip()
-            title = re.sub(r"\s+", " ", title).rstrip(".")
-
-            # Extract the first usable link from markdown syntax
+            # First real link in the block
             links = re.findall(r"\((https?://[^)\s]+)\)", rest)
             link = links[0] if links else ""
 
@@ -135,6 +118,7 @@ def main():
     rows = fetch_dharwad() + fetch_bitmesra()
     seen = set()
     merged = []
+
     for r in rows:
         key = norm(r["Scheme"]) + "|" + norm(r["Agency"])
         if key in seen:
