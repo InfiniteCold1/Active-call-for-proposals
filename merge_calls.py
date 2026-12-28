@@ -76,7 +76,6 @@ def parse_deadline(raw):
             except ValueError:
                 pass
 
-    # ISO or DD-MM-YYYY fallback
     m = re.search(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", s)
     if m:
         try:
@@ -147,10 +146,18 @@ async def fetch_table():
 
                 return trs.slice(1).map(tr => {
                   const tds = Array.from(tr.querySelectorAll('td'));
-                  return tds.map(td => ({
-                    text: (td.innerText || td.textContent || '').replace(/\\s+/g, ' ').trim(),
-                    links: Array.from(td.querySelectorAll('a[href]')).map(a => a.href)
-                  }));
+                  // Extract text and ALL hrefs from every cell in the row
+                  const cellTexts = tds.map(td => (td.innerText || td.textContent || '').replace(/\\s+/g, ' ').trim());
+                  const rowLinks = [];
+                  tds.forEach(td => {
+                    td.querySelectorAll('a[href]').forEach(a => {
+                      const h = (a.getAttribute('href') || '').trim();
+                      if (h && !h.startsWith('javascript:') && !h.startsWith('#')) {
+                        rowLinks.push(a.href || h);
+                      }
+                    });
+                  });
+                  return { cells: cellTexts, links: rowLinks };
                 });
               }
               return [];
@@ -166,12 +173,13 @@ def main():
 
     out = []
     for row in rows:
-        if len(row) < 3:
+        cells = row.get("cells", [])
+        if len(cells) < 3:
             continue
 
-        title = clean_title(row[0].get("text", ""))
-        agency_raw = clean(row[1].get("text", ""))
-        deadline_raw = clean(row[2].get("text", ""))
+        title = clean_title(cells[0])
+        agency_raw = clean(cells[1])
+        deadline_raw = clean(cells[2])
 
         if not title:
             continue
@@ -185,8 +193,9 @@ def main():
         else:
             continue
 
-        links = row[0].get("links") or []
-        link = next((u for u in links if u.startswith("http")), "")
+        # Pick the best link from the row
+        links = row.get("links", [])
+        link = links[0] if links else ""
 
         out.append({
             "Scheme": title,
@@ -199,7 +208,6 @@ def main():
         print("No rows fetched; keeping existing calls.json unchanged.")
         sys.exit(0)
 
-    # Deduplicate
     seen = set()
     merged = []
     for r in out:
@@ -220,7 +228,8 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(merged, f, indent=2, ensure_ascii=False)
 
-    print(f"Wrote {len(merged)} IIT Dharwad calls to {OUT}")
+    print(f"Wrote {len(merged)} IIT Dharwad calls with links to {OUT}")
+    sys.exit(0)
 
 
 if __name__ == "__main__":
