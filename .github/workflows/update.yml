@@ -1,8 +1,8 @@
-name: Update funding calls
+name: Update IIT Dharwad calls
 
 on:
   schedule:
-    - cron: "30 0 */3 * *"
+    - cron: "30 0 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -24,22 +24,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Playwright
-        run: |
-          pip install --upgrade pip
-          pip install playwright
-        continue-on-error: true
-
-      - name: Install Chromium for Playwright
-        run: python -m playwright install --with-deps chromium
-        timeout-minutes: 10
-        continue-on-error: true
-
-      - name: Run merge script
+      - name: Run IIT Dharwad scraper
         run: python merge_calls.py
 
       - name: Auto-commit calls.json
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Update calls.json $(date -u +%F)"
+          commit_message: "Update IIT Dharwad calls.json $(date -u +%F)"
           file_pattern: calls.json
