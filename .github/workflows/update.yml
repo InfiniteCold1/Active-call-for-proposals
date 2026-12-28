@@ -24,6 +24,14 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Playwright
+        run: |
+          pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+        timeout-minutes: 10
+        continue-on-error: true
+
       - name: Run IIT Dharwad scraper
         run: python merge_calls.py
 
